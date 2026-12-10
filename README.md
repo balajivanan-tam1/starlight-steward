@@ -136,17 +136,17 @@ Configured in [`starlight_steward/routing/model_router.py`](starlight_steward/ro
 
 ## Video Demonstration Walkthrough
 
-- **Public YouTube Walkthrough (2 min):** `https://youtu.be/YOUR-PUBLIC-WALKTHROUGH-VIDEO-ID` *(placeholder — replace once uploaded)*
-- **Presentation Kit:** 6-slide Astral Observatory Marp deck ([`video/slides.md`](video/slides.md)) + word-for-word 120-second narration script ([`video/script.md`](video/script.md)) + full submission package ([`docs/SUBMISSION.md`](docs/SUBMISSION.md)).
+- **Public YouTube Walkthrough:** [https://youtu.be/TpMYSebcKqQ](https://youtu.be/TpMYSebcKqQ)
+- **Presentation Kit:** 6-slide Astral Observatory Marp deck ([`video/slides.md`](video/slides.md)) + narration script ([`video/script.md`](video/script.md)) + full submission package ([`docs/SUBMISSION.md`](docs/SUBMISSION.md)).
 
 | Timestamp | Segment | Rubric Pillars Highlighted |
 |---|---|---|
-| `0:00–0:20` | Cloudspire Observatory Concept & Live Constellation Health Banner | Constitution, Synthetic Domain Framing |
-| `0:20–0:45` | Multi-Agent ADK Topology & 3-Tier Gemini Routing (`429`/`503` Fallback) | Orchestration (`Parallel`/`Sequential`), Strategic Routing |
-| `0:45–1:05` | 54 Schemas, Guided Self-Recovery (`void-9 → sky-west1`), Safety Ward & Live `SEAL` | Tool Excellence, Guardrails, Dual Wax-Seal HITL |
-| `1:05–1:25` | Archmage Critic `LoopAgent`, Persistent Sessions, Compaction & Async Memory Crystals | Self-Evaluation, State Persistence, Compaction, Async Memory |
-| `1:25–1:45` | Active PII Redaction, Intent vs. Outcome JSON Logs & OTel Span Waterfall | Cloud DLP/Regex PII Scrub, Structured Logging, OTel Tracing |
-| `1:45–2:00` | ADK `EvalSet` Suite, Modular Terraform WIF, `agents-cli`, A2A & `make verify-all` | Automated Evaluation, Secret Hygiene, IaC, CI/CD, A2A Card |
+| [`0:00–0:26`](https://youtu.be/TpMYSebcKqQ?t=0) | Cloudspire Observatory Concept & Live Constellation Health Banner | Constitution, Synthetic Domain Framing |
+| [`0:26–0:55`](https://youtu.be/TpMYSebcKqQ?t=26) | Multi-Agent ADK Topology & 3-Tier Gemini Routing (`429`/`503` Fallback) | Orchestration (`Parallel`/`Sequential`), Strategic Routing |
+| [`0:55–1:22`](https://youtu.be/TpMYSebcKqQ?t=55) | 54 Schemas, Guided Self-Recovery (`void-9 → sky-west1`), Safety Ward & Live `SEAL` | Tool Excellence, Guardrails, Dual Wax-Seal HITL |
+| [`1:22–1:49`](https://youtu.be/TpMYSebcKqQ?t=82) | Archmage Critic `LoopAgent`, Persistent Sessions, Compaction & Async Memory Crystals | Self-Evaluation, State Persistence, Compaction, Async Memory |
+| [`1:49–2:12`](https://youtu.be/TpMYSebcKqQ?t=109) | Active PII Redaction, Intent vs. Outcome JSON Logs & OTel Span Waterfall | Cloud DLP/Regex PII Scrub, Structured Logging, OTel Tracing |
+| [`2:12–2:35`](https://youtu.be/TpMYSebcKqQ?t=132) | ADK `EvalSet` Suite, Modular Terraform WIF, `agents-cli`, A2A & `make verify-all` | Automated Evaluation, Secret Hygiene, IaC, CI/CD, A2A Card |
 
 > **Public Security & Synthetic Data Compliance Attestation:** This repository contains **100% synthetic data** (*The Grand Cloudspire Observatory*), **zero proprietary/internal URLs or real customer data**, and **zero hardcoded credentials or Secret Manager secret values**. Enforced on every run by [`scripts/check_public_hygiene.py`](scripts/check_public_hygiene.py) (**0 violations**) and detailed in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
