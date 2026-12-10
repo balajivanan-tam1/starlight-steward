@@ -1,0 +1,69 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/incident_signals_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for listing synthetic watchtower alerts and trace clues.",
+  "properties": {
+    "limit": {
+      "default": 10,
+      "description": "Maximum number of synthetic signals to return.",
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "min_severity": {
+      "default": "low",
+      "description": "Minimum severity threshold for returned signals.",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Min Severity",
+      "type": "string"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional filter restricting signals to a single Observatory region.",
+      "title": "Region"
+    },
+    "service": {
+      "anyOf": [
+        {
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional filter restricting signals to a single Observatory service.",
+      "title": "Service"
+    }
+  },
+  "title": "IncidentSignalsInput",
+  "type": "object"
+}

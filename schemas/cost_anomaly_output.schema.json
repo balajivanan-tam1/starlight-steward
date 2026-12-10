@@ -1,0 +1,109 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/cost_anomaly_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for a detected synthetic FinOps spend anomaly.",
+  "properties": {
+    "anomaly_id": {
+      "description": "Synthetic cost anomaly identifier.",
+      "pattern": "^anom-[a-z0-9-]{3,48}$",
+      "title": "Anomaly Id",
+      "type": "string"
+    },
+    "baseline_daily_usd": {
+      "description": "Baseline daily USD.",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Baseline Daily Usd",
+      "type": "number"
+    },
+    "delta_pct": {
+      "description": "Percent variance over baseline.",
+      "maximum": 10000.0,
+      "minimum": -100.0,
+      "title": "Delta Pct",
+      "type": "number"
+    },
+    "detected_at_utc": {
+      "description": "UTC timestamp of anomaly detection.",
+      "format": "date-time",
+      "title": "Detected At Utc",
+      "type": "string"
+    },
+    "likely_driver": {
+      "description": "Identified synthetic resource or traffic driver.",
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Likely Driver",
+      "type": "string"
+    },
+    "observed_daily_usd": {
+      "description": "Observed daily USD.",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Observed Daily Usd",
+      "type": "number"
+    },
+    "region": {
+      "description": "Affected Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service": {
+      "description": "Affected Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "severity": {
+      "description": "Anomaly fiscal severity.",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Grounded billing anomaly citation identifier.",
+      "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "anomaly_id",
+    "service",
+    "region",
+    "severity",
+    "baseline_daily_usd",
+    "observed_daily_usd",
+    "delta_pct",
+    "likely_driver",
+    "source_id",
+    "detected_at_utc"
+  ],
+  "title": "CostAnomalyOutput",
+  "type": "object"
+}

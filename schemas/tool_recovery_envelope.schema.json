@@ -1,0 +1,172 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/tool_recovery_envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Resilient guided-error and recovery envelope returned by Observatory tools.",
+  "properties": {
+    "attempt_number": {
+      "default": 1,
+      "description": "1-indexed attempt count.",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Attempt Number",
+      "type": "integer"
+    },
+    "diagnosis": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Concise technical diagnosis explaining why the tool call failed.",
+      "title": "Diagnosis"
+    },
+    "envelope_id": {
+      "description": "Unique tool recovery envelope identifier.",
+      "pattern": "^rec-[a-z0-9-]{4,48}$",
+      "title": "Envelope Id",
+      "type": "string"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z][A-Z0-9_]{2,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Machine-readable error code when status indicates an error.",
+      "title": "Error Code"
+    },
+    "error_message": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Redacted human- and model-readable error explanation.",
+      "title": "Error Message"
+    },
+    "fallback_used": {
+      "default": false,
+      "description": "True when a safe deterministic fallback supplied the payload.",
+      "title": "Fallback Used",
+      "type": "boolean"
+    },
+    "max_attempts": {
+      "default": 3,
+      "description": "Configured retry ceiling.",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "description": "Structured tool output payload when status is 'ok' or 'recovered'.",
+      "title": "Payload",
+      "type": "object"
+    },
+    "recorded_at_utc": {
+      "description": "UTC timestamp when the envelope was created.",
+      "format": "date-time",
+      "title": "Recorded At Utc",
+      "type": "string"
+    },
+    "recovery_instructions": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exact actionable fix instructions enabling the LLM to self-correct.",
+      "title": "Recovery Instructions"
+    },
+    "reflection_hint": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Actionable corrective guidance injected for tool retry reflection.",
+      "title": "Reflection Hint"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "description": "Normalized tool execution and recovery status.",
+      "enum": [
+        "ok",
+        "recovered",
+        "error",
+        "retryable_error",
+        "fatal_error",
+        "blocked_by_policy"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "suggested_next_tool": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Recommended Observatory tool to invoke next to resolve or gather context.",
+      "title": "Suggested Next Tool"
+    },
+    "tool_name": {
+      "description": "Snake-case name of the invoked tool.",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Tool Name",
+      "type": "string"
+    },
+    "valid_options": {
+      "additionalProperties": true,
+      "description": "Enumerated valid parameter values and numeric bounds for recovery.",
+      "title": "Valid Options",
+      "type": "object"
+    }
+  },
+  "required": [
+    "envelope_id",
+    "tool_name",
+    "status",
+    "recorded_at_utc"
+  ],
+  "title": "ToolRecoveryEnvelope",
+  "type": "object"
+}

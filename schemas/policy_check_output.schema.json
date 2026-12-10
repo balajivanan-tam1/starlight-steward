@@ -1,0 +1,94 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/policy_check_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for deterministic constitutional policy evaluation.",
+  "properties": {
+    "autonomy_tier": {
+      "description": "Classified autonomy tier.",
+      "enum": [
+        "tier_0_read_only",
+        "tier_1_advisory",
+        "tier_2_human_gated",
+        "tier_3_prohibited"
+      ],
+      "title": "Autonomy Tier",
+      "type": "string"
+    },
+    "constitution_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Constitution version enforced.",
+      "title": "Constitution Version",
+      "type": "string"
+    },
+    "denial_reasons": {
+      "description": "Explicit denial reasons when verdict == 'deny'.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Denial Reasons",
+      "type": "array"
+    },
+    "evaluated_at_utc": {
+      "description": "UTC timestamp of policy check.",
+      "format": "date-time",
+      "title": "Evaluated At Utc",
+      "type": "string"
+    },
+    "proposal_id": {
+      "description": "Evaluated proposal ID.",
+      "pattern": "^prop-[a-z0-9-]{3,48}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "requires_wax_seal_approval": {
+      "description": "Whether explicit Wax-Seal human approval is required before execution.",
+      "title": "Requires Wax Seal Approval",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "triggered_articles": {
+      "description": "Constitutional articles triggered by this evaluation.",
+      "items": {
+        "enum": [
+          "ART-01",
+          "ART-02",
+          "ART-03",
+          "ART-04",
+          "ART-05",
+          "ART-06",
+          "ART-07"
+        ],
+        "type": "string"
+      },
+      "title": "Triggered Articles",
+      "type": "array"
+    },
+    "verdict": {
+      "description": "Final policy verdict.",
+      "enum": [
+        "allow",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "autonomy_tier",
+    "verdict",
+    "requires_wax_seal_approval",
+    "evaluated_at_utc"
+  ],
+  "title": "PolicyCheckOutput",
+  "type": "object"
+}

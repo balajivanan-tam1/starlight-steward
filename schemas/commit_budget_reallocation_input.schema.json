@@ -1,0 +1,41 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/commit_budget_reallocation_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``commit_capacity_budget_reallocation``.",
+  "properties": {
+    "justification": {
+      "description": "Evidence-backed FinOps & reliability justification (>=10 characters).",
+      "maxLength": 800,
+      "minLength": 10,
+      "title": "Justification",
+      "type": "string"
+    },
+    "monthly_delta_usd": {
+      "description": "Non-zero signed monthly USD delta (-50000.0 to +50000.0).",
+      "maximum": 50000.0,
+      "minimum": -50000.0,
+      "title": "Monthly Delta Usd",
+      "type": "number"
+    },
+    "service_name": {
+      "description": "Observatory service for budget change.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service_name",
+    "monthly_delta_usd",
+    "justification"
+  ],
+  "title": "CommitBudgetReallocationInput",
+  "type": "object"
+}

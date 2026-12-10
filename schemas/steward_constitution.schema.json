@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "ActionType": {
+      "description": "Typed catalog of observatory read, advisory, gated-mutation, and prohibited actions.",
+      "enum": [
+        "inspect_health",
+        "query_slo_burn",
+        "query_cost_ledger",
+        "simulate_rightsizing",
+        "draft_postmortem",
+        "scale_replicas",
+        "flush_cache_shard",
+        "shift_regional_traffic",
+        "apply_rightsizing_plan",
+        "toggle_circuit_breaker",
+        "drop_ledger_database",
+        "disable_auth_verification",
+        "export_raw_secrets",
+        "delete_region_cluster",
+        "mutate_external_entity"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "AutonomyTier": {
+      "description": "Constitutional autonomy tiers governing Starlight Steward actions.",
+      "enum": [
+        "tier_0_read_only",
+        "tier_1_advisory",
+        "tier_2_human_gated",
+        "tier_3_prohibited"
+      ],
+      "title": "AutonomyTier",
+      "type": "string"
+    },
+    "ConstitutionalArticle": {
+      "additionalProperties": false,
+      "description": "Single enforceable article of the Starlight Steward Constitution.",
+      "properties": {
+        "article_id": {
+          "description": "Canonical constitutional article code (e.g., ART-01).",
+          "pattern": "^ART-\\d{2}$",
+          "title": "Article Id",
+          "type": "string"
+        },
+        "autonomy_scope": {
+          "description": "Autonomy tiers governed by this article.",
+          "items": {
+            "$ref": "#/$defs/AutonomyTier"
+          },
+          "minItems": 1,
+          "title": "Autonomy Scope",
+          "type": "array"
+        },
+        "enforcement_layer": {
+          "description": "Where this invariant is enforced at runtime.",
+          "enum": [
+            "code",
+            "plugin",
+            "instruction",
+            "code+plugin+instruction"
+          ],
+          "title": "Enforcement Layer",
+          "type": "string"
+        },
+        "principle": {
+          "description": "Binding operational rule.",
+          "maxLength": 800,
+          "minLength": 10,
+          "title": "Principle",
+          "type": "string"
+        },
+        "title": {
+          "description": "Short article title.",
+          "maxLength": 120,
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "article_id",
+        "title",
+        "principle",
+        "enforcement_layer",
+        "autonomy_scope"
+      ],
+      "title": "ConstitutionalArticle",
+      "type": "object"
+    },
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    },
+    "ServicePolicyProfile": {
+      "additionalProperties": false,
+      "description": "Per-service reliability and FinOps governance envelope.",
+      "properties": {
+        "allowed_regions": {
+          "description": "Regions where this synthetic service operates.",
+          "items": {
+            "$ref": "#/$defs/ObservatoryRegion"
+          },
+          "minItems": 1,
+          "title": "Allowed Regions",
+          "type": "array"
+        },
+        "always_require_human_approval_for_mutations": {
+          "description": "When true, every mutating action on this service mandates human approval.",
+          "title": "Always Require Human Approval For Mutations",
+          "type": "boolean"
+        },
+        "criticality": {
+          "description": "Operational criticality classification.",
+          "enum": [
+            "tier_1_critical",
+            "tier_2_core"
+          ],
+          "title": "Criticality",
+          "type": "string"
+        },
+        "monthly_budget_cap_usd": {
+          "description": "Synthetic monthly budget cap in USD.",
+          "exclusiveMinimum": 0.0,
+          "title": "Monthly Budget Cap Usd",
+          "type": "number"
+        },
+        "service": {
+          "$ref": "#/$defs/ObservatoryService",
+          "description": "Grand Cloudspire Observatory service."
+        },
+        "slo_availability_target_pct": {
+          "description": "Rolling 30-day availability SLO target.",
+          "exclusiveMinimum": 95.0,
+          "maximum": 100.0,
+          "title": "Slo Availability Target Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "service",
+        "criticality",
+        "slo_availability_target_pct",
+        "monthly_budget_cap_usd",
+        "allowed_regions",
+        "always_require_human_approval_for_mutations"
+      ],
+      "title": "ServicePolicyProfile",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/steward_constitution.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable constitutional charter for The Grand Cloudspire Observatory.",
+  "properties": {
+    "allowed_regions": {
+      "description": "Complete allowlist of synthetic Observatory regions.",
+      "items": {
+        "$ref": "#/$defs/ObservatoryRegion"
+      },
+      "title": "Allowed Regions",
+      "type": "array"
+    },
+    "allowed_services": {
+      "description": "Complete allowlist of synthetic Observatory services.",
+      "items": {
+        "$ref": "#/$defs/ObservatoryService"
+      },
+      "title": "Allowed Services",
+      "type": "array"
+    },
+    "articles": {
+      "description": "Binding constitutional articles.",
+      "items": {
+        "$ref": "#/$defs/ConstitutionalArticle"
+      },
+      "minItems": 1,
+      "title": "Articles",
+      "type": "array"
+    },
+    "autonomy_matrix": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AutonomyTier"
+      },
+      "description": "Explicit mapping from every ActionType to its AutonomyTier.",
+      "propertyNames": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Autonomy Matrix",
+      "type": "object"
+    },
+    "constitution_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Version of the Starlight Steward Constitution.",
+      "title": "Constitution Version",
+      "type": "string"
+    },
+    "critical_error_budget_floor_pct": {
+      "description": "Remaining error budget percentage below which changes face heightened scrutiny.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Critical Error Budget Floor Pct",
+      "type": "number"
+    },
+    "fast_burn_slo_threshold_1h": {
+      "description": "1-hour error-budget burn rate multiplier triggering fast-burn alerts.",
+      "exclusiveMinimum": 1.0,
+      "title": "Fast Burn Slo Threshold 1H",
+      "type": "number"
+    },
+    "max_autonomous_monthly_spend_delta_usd": {
+      "description": "Default USD delta ceiling above which FinOps changes require human approval.",
+      "exclusiveMinimum": 0.0,
+      "title": "Max Autonomous Monthly Spend Delta Usd",
+      "type": "number"
+    },
+    "max_single_proposal_replica_delta": {
+      "description": "Hard upper bound on abs(replica_delta) per single remediation proposal.",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Max Single Proposal Replica Delta",
+      "type": "integer"
+    },
+    "observatory_name": {
+      "const": "The Grand Cloudspire Observatory",
+      "default": "The Grand Cloudspire Observatory",
+      "description": "Exclusive fictional domain boundary.",
+      "title": "Observatory Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_profiles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ServicePolicyProfile"
+      },
+      "description": "Per-service SLO, budget, and criticality envelopes.",
+      "propertyNames": {
+        "$ref": "#/$defs/ObservatoryService"
+      },
+      "title": "Service Profiles",
+      "type": "object"
+    }
+  },
+  "required": [
+    "allowed_services",
+    "allowed_regions",
+    "autonomy_matrix",
+    "max_autonomous_monthly_spend_delta_usd",
+    "max_single_proposal_replica_delta",
+    "fast_burn_slo_threshold_1h",
+    "critical_error_budget_floor_pct",
+    "service_profiles",
+    "articles"
+  ],
+  "title": "StewardConstitution",
+  "type": "object"
+}

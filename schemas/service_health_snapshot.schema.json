@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/service_health_snapshot.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Point-in-time synthetic golden signals for a single Cloudspire service and region.",
+  "properties": {
+    "active_replicas": {
+      "description": "Currently running synthetic replica count.",
+      "minimum": 0,
+      "title": "Active Replicas",
+      "type": "integer"
+    },
+    "availability_pct": {
+      "description": "Observed synthetic availability percentage over the sampling window.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Availability Pct",
+      "type": "number"
+    },
+    "error_rate_pct": {
+      "description": "HTTP/RPC 5xx synthetic error rate percentage.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Error Rate Pct",
+      "type": "number"
+    },
+    "p95_latency_ms": {
+      "description": "95th percentile request latency in milliseconds.",
+      "minimum": 0.0,
+      "title": "P95 Latency Ms",
+      "type": "number"
+    },
+    "p99_latency_ms": {
+      "description": "99th percentile request latency in milliseconds.",
+      "minimum": 0.0,
+      "title": "P99 Latency Ms",
+      "type": "number"
+    },
+    "region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Target Observatory cloud region."
+    },
+    "sampled_at_utc": {
+      "description": "UTC timestamp of this synthetic snapshot.",
+      "format": "date-time",
+      "title": "Sampled At Utc",
+      "type": "string"
+    },
+    "saturation_cpu_pct": {
+      "description": "Average CPU saturation percentage across active replicas.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Saturation Cpu Pct",
+      "type": "number"
+    },
+    "service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Target Grand Cloudspire Observatory service."
+    },
+    "status": {
+      "description": "Normalized service health state.",
+      "enum": [
+        "nominal",
+        "degraded",
+        "critical",
+        "recovering"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "availability_pct",
+    "p95_latency_ms",
+    "p99_latency_ms",
+    "error_rate_pct",
+    "active_replicas",
+    "saturation_cpu_pct",
+    "status",
+    "sampled_at_utc"
+  ],
+  "title": "ServiceHealthSnapshot",
+  "type": "object"
+}

@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Multi-window SLO error budget and burn-rate assessment.",
+  "properties": {
+    "budget_alert_state": {
+      "description": "Alert classification based on constitutional burn thresholds.",
+      "enum": [
+        "healthy",
+        "fast_burn_warning",
+        "critical_exhaustion"
+      ],
+      "title": "Budget Alert State",
+      "type": "string"
+    },
+    "burn_rate_1h": {
+      "description": "1-hour multi-window burn rate multiplier.",
+      "minimum": 0.0,
+      "title": "Burn Rate 1H",
+      "type": "number"
+    },
+    "burn_rate_24h": {
+      "description": "24-hour multi-window burn rate multiplier.",
+      "minimum": 0.0,
+      "title": "Burn Rate 24H",
+      "type": "number"
+    },
+    "burn_rate_6h": {
+      "description": "6-hour multi-window burn rate multiplier.",
+      "minimum": 0.0,
+      "title": "Burn Rate 6H",
+      "type": "number"
+    },
+    "error_budget_remaining_pct": {
+      "description": "Remaining 30-day rolling error budget percentage.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Error Budget Remaining Pct",
+      "type": "number"
+    },
+    "projected_exhaustion_hours": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Estimated hours until error budget exhaustion at current burn rate, if burning.",
+      "title": "Projected Exhaustion Hours"
+    },
+    "region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Evaluated Observatory region."
+    },
+    "service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Evaluated Observatory service."
+    },
+    "slo_target_pct": {
+      "description": "Target availability SLO percentage (e.g., 99.95).",
+      "exclusiveMinimum": 90.0,
+      "maximum": 100.0,
+      "title": "Slo Target Pct",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "slo_target_pct",
+    "error_budget_remaining_pct",
+    "burn_rate_1h",
+    "burn_rate_6h",
+    "burn_rate_24h",
+    "budget_alert_state"
+  ],
+  "title": "SLOBurnReport",
+  "type": "object"
+}

@@ -1,0 +1,42 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for querying multi-window SLO error-budget burn.",
+  "properties": {
+    "include_projection": {
+      "default": true,
+      "description": "Whether to calculate projected hours to error-budget exhaustion.",
+      "title": "Include Projection",
+      "type": "boolean"
+    },
+    "region": {
+      "description": "Observatory region to inspect.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "service": {
+      "description": "Observatory service to inspect.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "region"
+  ],
+  "title": "SloBurnInput",
+  "type": "object"
+}

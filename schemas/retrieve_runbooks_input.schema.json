@@ -1,0 +1,48 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/retrieve_runbooks_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``retrieve_historical_incident_runbooks``.",
+  "properties": {
+    "service_name": {
+      "anyOf": [
+        {
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional Observatory service filter.",
+      "title": "Service Name"
+    },
+    "symptom_query": {
+      "description": "Incident symptom, metric signature, or FinOps topic (3 to 300 chars).",
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Symptom Query",
+      "type": "string"
+    },
+    "top_k": {
+      "default": 3,
+      "description": "Maximum number of top-ranked runbooks to return (1 to 10).",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "symptom_query"
+  ],
+  "title": "RetrieveRunbooksInput",
+  "type": "object"
+}

@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/regional_cost_breakdown.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Synthetic cost breakdown for a single Cloudspire service and region.",
+  "properties": {
+    "budget_cap_usd": {
+      "description": "Allocated synthetic budget cap in USD.",
+      "exclusiveMinimum": 0.0,
+      "title": "Budget Cap Usd",
+      "type": "number"
+    },
+    "compute_usd": {
+      "description": "Synthetic compute spend in USD.",
+      "minimum": 0.0,
+      "title": "Compute Usd",
+      "type": "number"
+    },
+    "network_egress_usd": {
+      "description": "Synthetic network egress spend in USD.",
+      "minimum": 0.0,
+      "title": "Network Egress Usd",
+      "type": "number"
+    },
+    "observability_usd": {
+      "description": "Synthetic telemetry & tracing storage spend in USD.",
+      "minimum": 0.0,
+      "title": "Observability Usd",
+      "type": "number"
+    },
+    "period_label": {
+      "description": "Billing period label (e.g., '2026-12-MTD').",
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Period Label",
+      "type": "string"
+    },
+    "region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Target Observatory region."
+    },
+    "service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Target Observatory service."
+    },
+    "storage_usd": {
+      "description": "Synthetic storage spend in USD.",
+      "minimum": 0.0,
+      "title": "Storage Usd",
+      "type": "number"
+    },
+    "total_usd": {
+      "description": "Sum of all cost categories in USD.",
+      "minimum": 0.0,
+      "title": "Total Usd",
+      "type": "number"
+    },
+    "utilization_pct": {
+      "description": "Percentage of budget cap consumed ((total_usd / budget_cap_usd) * 100).",
+      "minimum": 0.0,
+      "title": "Utilization Pct",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "period_label",
+    "compute_usd",
+    "storage_usd",
+    "network_egress_usd",
+    "observability_usd",
+    "total_usd",
+    "budget_cap_usd",
+    "utilization_pct"
+  ],
+  "title": "RegionalCostBreakdown",
+  "type": "object"
+}

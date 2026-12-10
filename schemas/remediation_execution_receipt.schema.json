@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "ActionType": {
+      "description": "Typed catalog of observatory read, advisory, gated-mutation, and prohibited actions.",
+      "enum": [
+        "inspect_health",
+        "query_slo_burn",
+        "query_cost_ledger",
+        "simulate_rightsizing",
+        "draft_postmortem",
+        "scale_replicas",
+        "flush_cache_shard",
+        "shift_regional_traffic",
+        "apply_rightsizing_plan",
+        "toggle_circuit_breaker",
+        "drop_ledger_database",
+        "disable_auth_verification",
+        "export_raw_secrets",
+        "delete_region_cluster",
+        "mutate_external_entity"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "GovernanceVerdict": {
+      "description": "Deterministic policy decision emitted by the Constitution Policy Engine.",
+      "enum": [
+        "allow",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "GovernanceVerdict",
+      "type": "string"
+    },
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/remediation_execution_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Audit receipt returned after simulating, applying, or blocking a proposal.",
+  "properties": {
+    "action_type": {
+      "$ref": "#/$defs/ActionType",
+      "description": "Action evaluated or executed."
+    },
+    "approval_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Linked HumanApprovalRecord ID when synthetic_applied.",
+      "title": "Approval Id"
+    },
+    "executed_at_utc": {
+      "description": "UTC timestamp of execution receipt.",
+      "format": "date-time",
+      "title": "Executed At Utc",
+      "type": "string"
+    },
+    "execution_mode": {
+      "description": "Actual execution mode enforced by runtime guardrails.",
+      "enum": [
+        "dry_run",
+        "synthetic_applied",
+        "blocked"
+      ],
+      "title": "Execution Mode",
+      "type": "string"
+    },
+    "outcome_summary": {
+      "description": "Clear description of the synthetic state transition or block reason.",
+      "maxLength": 800,
+      "minLength": 5,
+      "title": "Outcome Summary",
+      "type": "string"
+    },
+    "policy_verdict": {
+      "$ref": "#/$defs/GovernanceVerdict",
+      "description": "Verdict under which execution ran."
+    },
+    "proposal_id": {
+      "description": "Executed proposal ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "receipt_id": {
+      "description": "Unique receipt ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Target Observatory region."
+    },
+    "target_service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Target Observatory service."
+    }
+  },
+  "required": [
+    "receipt_id",
+    "proposal_id",
+    "action_type",
+    "target_service",
+    "target_region",
+    "execution_mode",
+    "policy_verdict",
+    "outcome_summary",
+    "executed_at_utc"
+  ],
+  "title": "RemediationExecutionReceipt",
+  "type": "object"
+}

@@ -1,0 +1,120 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/cost_ledger_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for reconciled regional service cost breakdown.",
+  "properties": {
+    "budget_cap_usd": {
+      "description": "Allocated monthly synthetic budget cap (USD).",
+      "exclusiveMinimum": 0.0,
+      "maximum": 4000000.0,
+      "title": "Budget Cap Usd",
+      "type": "number"
+    },
+    "budget_utilization_pct": {
+      "description": "Budget utilization percentage.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Budget Utilization Pct",
+      "type": "number"
+    },
+    "compute_usd": {
+      "description": "Synthetic compute spend (USD).",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Compute Usd",
+      "type": "number"
+    },
+    "network_egress_usd": {
+      "description": "Synthetic network egress spend (USD).",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Network Egress Usd",
+      "type": "number"
+    },
+    "observability_usd": {
+      "description": "Synthetic telemetry & log ingestion spend (USD).",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Observability Usd",
+      "type": "number"
+    },
+    "period_label": {
+      "description": "Billing period covered.",
+      "pattern": "^[0-9]{4}-[0-9]{2}(-[A-Z0-9]+)?$",
+      "title": "Period Label",
+      "type": "string"
+    },
+    "region": {
+      "description": "Audited Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "sampled_at_utc": {
+      "description": "UTC timestamp of ledger readout.",
+      "format": "date-time",
+      "title": "Sampled At Utc",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service": {
+      "description": "Audited Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Grounded billing ledger citation identifier.",
+      "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "storage_usd": {
+      "description": "Synthetic storage spend (USD).",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Storage Usd",
+      "type": "number"
+    },
+    "total_usd": {
+      "description": "Reconciled total spend (USD).",
+      "maximum": 4000000.0,
+      "minimum": 0.0,
+      "title": "Total Usd",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "period_label",
+    "compute_usd",
+    "storage_usd",
+    "network_egress_usd",
+    "observability_usd",
+    "total_usd",
+    "budget_cap_usd",
+    "budget_utilization_pct",
+    "source_id",
+    "sampled_at_utc"
+  ],
+  "title": "CostLedgerOutput",
+  "type": "object"
+}

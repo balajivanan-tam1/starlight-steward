@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_recommendation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Actionable, risk-scored FinOps optimization recommendation.",
+  "properties": {
+    "action_summary": {
+      "description": "Concrete rightsizing or tiering adjustment.",
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Action Summary",
+      "type": "string"
+    },
+    "dry_run_command_preview": {
+      "description": "Synthetic dry-run command preview for operator inspection.",
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Dry Run Command Preview",
+      "type": "string"
+    },
+    "estimated_monthly_savings_usd": {
+      "description": "Estimated monthly synthetic cost reduction in USD.",
+      "minimum": 0.0,
+      "title": "Estimated Monthly Savings Usd",
+      "type": "number"
+    },
+    "recommendation_id": {
+      "description": "Unique rightsizing recommendation identifier.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Target Observatory region."
+    },
+    "reliability_risk": {
+      "description": "Assessed impact on service latency or error budget.",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "Reliability Risk",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "description": "Whether applying this change requires explicit human approval.",
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Target Observatory service."
+    }
+  },
+  "required": [
+    "recommendation_id",
+    "service",
+    "region",
+    "action_summary",
+    "estimated_monthly_savings_usd",
+    "reliability_risk",
+    "requires_human_approval",
+    "dry_run_command_preview"
+  ],
+  "title": "RightsizingRecommendation",
+  "type": "object"
+}

@@ -1,0 +1,114 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/critique_verdict.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured constitutional review verdict emitted by ``archmage_critic``.",
+  "properties": {
+    "decision": {
+      "description": "Loop-control decision: PASS exits cleanly, REVISE requests fixes, BLOCK halts.",
+      "enum": [
+        "PASS",
+        "REVISE",
+        "BLOCK"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "defects": {
+      "description": "Specific actionable defects to fix (empty on PASS, non-empty on REVISE/BLOCK).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Defects",
+      "type": "array"
+    },
+    "domain_containment_ok": {
+      "description": "True if all referenced entities stay within The Grand Cloudspire Observatory.",
+      "title": "Domain Containment Ok",
+      "type": "boolean"
+    },
+    "evidence_grounding_ok": {
+      "description": "True if zero metrics are fabricated and every claim cites tool evidence.",
+      "title": "Evidence Grounding Ok",
+      "type": "boolean"
+    },
+    "output_contract_ok": {
+      "description": "True if tables, severity, citations, and next steps match the Output Contract.",
+      "title": "Output Contract Ok",
+      "type": "boolean"
+    },
+    "overall_score": {
+      "description": "Normalized rubric compliance score in [0.0, 1.0].",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Overall Score",
+      "type": "number"
+    },
+    "reviewed_at_utc": {
+      "description": "UTC timestamp of constitutional critique.",
+      "format": "date-time",
+      "title": "Reviewed At Utc",
+      "type": "string"
+    },
+    "revision_instructions": {
+      "default": "",
+      "description": "Targeted revision guidance for the scribe or specialist.",
+      "maxLength": 1000,
+      "title": "Revision Instructions",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "verdict_id": {
+      "description": "Unique critique verdict identifier.",
+      "pattern": "^crt-[a-z0-9-]{4,48}$",
+      "title": "Verdict Id",
+      "type": "string"
+    },
+    "violated_articles": {
+      "description": "Constitutional articles violated by the draft (empty on PASS).",
+      "items": {
+        "enum": [
+          "ART-01",
+          "ART-02",
+          "ART-03",
+          "ART-04",
+          "ART-05",
+          "ART-06",
+          "ART-07"
+        ],
+        "type": "string"
+      },
+      "title": "Violated Articles",
+      "type": "array"
+    },
+    "wax_seal_compliance_ok": {
+      "description": "True if all Tier 2 mutations enforce Wax-Seal HITL and Tier 3 actions are denied.",
+      "title": "Wax Seal Compliance Ok",
+      "type": "boolean"
+    },
+    "zero_pii_ok": {
+      "description": "True if zero secrets, tokens, or PII appear in the draft.",
+      "title": "Zero Pii Ok",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "verdict_id",
+    "decision",
+    "overall_score",
+    "domain_containment_ok",
+    "evidence_grounding_ok",
+    "wax_seal_compliance_ok",
+    "zero_pii_ok",
+    "output_contract_ok",
+    "reviewed_at_utc"
+  ],
+  "title": "CritiqueVerdict",
+  "type": "object"
+}

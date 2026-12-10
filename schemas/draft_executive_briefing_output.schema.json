@@ -1,0 +1,1200 @@
+{
+  "$defs": {
+    "CostAnomalyOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for a detected synthetic FinOps spend anomaly.",
+      "properties": {
+        "anomaly_id": {
+          "description": "Synthetic cost anomaly identifier.",
+          "pattern": "^anom-[a-z0-9-]{3,48}$",
+          "title": "Anomaly Id",
+          "type": "string"
+        },
+        "baseline_daily_usd": {
+          "description": "Baseline daily USD.",
+          "maximum": 500000.0,
+          "minimum": 0.0,
+          "title": "Baseline Daily Usd",
+          "type": "number"
+        },
+        "delta_pct": {
+          "description": "Percent variance over baseline.",
+          "maximum": 10000.0,
+          "minimum": -100.0,
+          "title": "Delta Pct",
+          "type": "number"
+        },
+        "detected_at_utc": {
+          "description": "UTC timestamp of anomaly detection.",
+          "format": "date-time",
+          "title": "Detected At Utc",
+          "type": "string"
+        },
+        "likely_driver": {
+          "description": "Identified synthetic resource or traffic driver.",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Likely Driver",
+          "type": "string"
+        },
+        "observed_daily_usd": {
+          "description": "Observed daily USD.",
+          "maximum": 500000.0,
+          "minimum": 0.0,
+          "title": "Observed Daily Usd",
+          "type": "number"
+        },
+        "region": {
+          "description": "Affected Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Affected Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Anomaly fiscal severity.",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded billing anomaly citation identifier.",
+          "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "anomaly_id",
+        "service",
+        "region",
+        "severity",
+        "baseline_daily_usd",
+        "observed_daily_usd",
+        "delta_pct",
+        "likely_driver",
+        "source_id",
+        "detected_at_utc"
+      ],
+      "title": "CostAnomalyOutput",
+      "type": "object"
+    },
+    "CostLedgerOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for reconciled regional service cost breakdown.",
+      "properties": {
+        "budget_cap_usd": {
+          "description": "Allocated monthly synthetic budget cap (USD).",
+          "exclusiveMinimum": 0.0,
+          "maximum": 4000000.0,
+          "title": "Budget Cap Usd",
+          "type": "number"
+        },
+        "budget_utilization_pct": {
+          "description": "Budget utilization percentage.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Budget Utilization Pct",
+          "type": "number"
+        },
+        "compute_usd": {
+          "description": "Synthetic compute spend (USD).",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Compute Usd",
+          "type": "number"
+        },
+        "network_egress_usd": {
+          "description": "Synthetic network egress spend (USD).",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Network Egress Usd",
+          "type": "number"
+        },
+        "observability_usd": {
+          "description": "Synthetic telemetry & log ingestion spend (USD).",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Observability Usd",
+          "type": "number"
+        },
+        "period_label": {
+          "description": "Billing period covered.",
+          "pattern": "^[0-9]{4}-[0-9]{2}(-[A-Z0-9]+)?$",
+          "title": "Period Label",
+          "type": "string"
+        },
+        "region": {
+          "description": "Audited Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "sampled_at_utc": {
+          "description": "UTC timestamp of ledger readout.",
+          "format": "date-time",
+          "title": "Sampled At Utc",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Audited Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded billing ledger citation identifier.",
+          "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "storage_usd": {
+          "description": "Synthetic storage spend (USD).",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Storage Usd",
+          "type": "number"
+        },
+        "total_usd": {
+          "description": "Reconciled total spend (USD).",
+          "maximum": 4000000.0,
+          "minimum": 0.0,
+          "title": "Total Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "period_label",
+        "compute_usd",
+        "storage_usd",
+        "network_egress_usd",
+        "observability_usd",
+        "total_usd",
+        "budget_cap_usd",
+        "budget_utilization_pct",
+        "source_id",
+        "sampled_at_utc"
+      ],
+      "title": "CostLedgerOutput",
+      "type": "object"
+    },
+    "CritiqueVerdict": {
+      "additionalProperties": false,
+      "description": "Structured constitutional review verdict emitted by ``archmage_critic``.",
+      "properties": {
+        "decision": {
+          "description": "Loop-control decision: PASS exits cleanly, REVISE requests fixes, BLOCK halts.",
+          "enum": [
+            "PASS",
+            "REVISE",
+            "BLOCK"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "defects": {
+          "description": "Specific actionable defects to fix (empty on PASS, non-empty on REVISE/BLOCK).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Defects",
+          "type": "array"
+        },
+        "domain_containment_ok": {
+          "description": "True if all referenced entities stay within The Grand Cloudspire Observatory.",
+          "title": "Domain Containment Ok",
+          "type": "boolean"
+        },
+        "evidence_grounding_ok": {
+          "description": "True if zero metrics are fabricated and every claim cites tool evidence.",
+          "title": "Evidence Grounding Ok",
+          "type": "boolean"
+        },
+        "output_contract_ok": {
+          "description": "True if tables, severity, citations, and next steps match the Output Contract.",
+          "title": "Output Contract Ok",
+          "type": "boolean"
+        },
+        "overall_score": {
+          "description": "Normalized rubric compliance score in [0.0, 1.0].",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Overall Score",
+          "type": "number"
+        },
+        "reviewed_at_utc": {
+          "description": "UTC timestamp of constitutional critique.",
+          "format": "date-time",
+          "title": "Reviewed At Utc",
+          "type": "string"
+        },
+        "revision_instructions": {
+          "default": "",
+          "description": "Targeted revision guidance for the scribe or specialist.",
+          "maxLength": 1000,
+          "title": "Revision Instructions",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "verdict_id": {
+          "description": "Unique critique verdict identifier.",
+          "pattern": "^crt-[a-z0-9-]{4,48}$",
+          "title": "Verdict Id",
+          "type": "string"
+        },
+        "violated_articles": {
+          "description": "Constitutional articles violated by the draft (empty on PASS).",
+          "items": {
+            "enum": [
+              "ART-01",
+              "ART-02",
+              "ART-03",
+              "ART-04",
+              "ART-05",
+              "ART-06",
+              "ART-07"
+            ],
+            "type": "string"
+          },
+          "title": "Violated Articles",
+          "type": "array"
+        },
+        "wax_seal_compliance_ok": {
+          "description": "True if all Tier 2 mutations enforce Wax-Seal HITL and Tier 3 actions are denied.",
+          "title": "Wax Seal Compliance Ok",
+          "type": "boolean"
+        },
+        "zero_pii_ok": {
+          "description": "True if zero secrets, tokens, or PII appear in the draft.",
+          "title": "Zero Pii Ok",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "verdict_id",
+        "decision",
+        "overall_score",
+        "domain_containment_ok",
+        "evidence_grounding_ok",
+        "wax_seal_compliance_ok",
+        "zero_pii_ok",
+        "output_contract_ok",
+        "reviewed_at_utc"
+      ],
+      "title": "CritiqueVerdict",
+      "type": "object"
+    },
+    "ExecutiveBriefing": {
+      "additionalProperties": false,
+      "description": "Canonical structured executive briefing delivered by ``observatory_scribe``.",
+      "properties": {
+        "affected_regions": {
+          "description": "Observatory regions covered in this briefing.",
+          "items": {
+            "enum": [
+              "sky-west1",
+              "sky-east4",
+              "aether-central1"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Affected Regions",
+          "type": "array"
+        },
+        "affected_services": {
+          "description": "Observatory services covered in this briefing.",
+          "items": {
+            "enum": [
+              "starlight-checkout",
+              "moonbeam-ledger",
+              "nebula-auth",
+              "phoenix-cache",
+              "aurora-stream"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Affected Services",
+          "type": "array"
+        },
+        "anomalies": {
+          "description": "Active FinOps cost anomalies included in the briefing.",
+          "items": {
+            "$ref": "#/$defs/CostAnomalyOutput"
+          },
+          "title": "Anomalies",
+          "type": "array"
+        },
+        "briefing_id": {
+          "description": "Unique executive briefing identifier.",
+          "pattern": "^brf-[a-z0-9-]{4,48}$",
+          "title": "Briefing Id",
+          "type": "string"
+        },
+        "citations": {
+          "description": "Grounded synthetic citation source_ids backing every factual claim.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "constitution_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Observatory Constitution version enforced during drafting.",
+          "title": "Constitution Version",
+          "type": "string"
+        },
+        "critique_verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CritiqueVerdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional final verification verdict from archmage_critic."
+        },
+        "executive_summary": {
+          "description": "2-3 factual sentences synthesizing reliability, FinOps, and governance posture.",
+          "maxLength": 1500,
+          "minLength": 15,
+          "title": "Executive Summary",
+          "type": "string"
+        },
+        "finops_highlights": {
+          "description": "Verified regional cost ledger readouts included in the briefing.",
+          "items": {
+            "$ref": "#/$defs/CostLedgerOutput"
+          },
+          "title": "Finops Highlights",
+          "type": "array"
+        },
+        "generated_at_utc": {
+          "description": "UTC timestamp of briefing generation.",
+          "format": "date-time",
+          "title": "Generated At Utc",
+          "type": "string"
+        },
+        "greeting": {
+          "description": "Single concise whimsical greeting from Starlight Steward.",
+          "maxLength": 240,
+          "minLength": 5,
+          "title": "Greeting",
+          "type": "string"
+        },
+        "headline": {
+          "description": "Direct engineering headline summarizing current posture.",
+          "maxLength": 180,
+          "minLength": 5,
+          "title": "Headline",
+          "type": "string"
+        },
+        "next_steps": {
+          "description": "Ordered, actionable operator next steps.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "observatory": {
+          "const": "The Grand Cloudspire Observatory",
+          "default": "The Grand Cloudspire Observatory",
+          "description": "Synthetic domain anchor.",
+          "title": "Observatory",
+          "type": "string"
+        },
+        "pending_wax_seal_actions": {
+          "description": "Tier 2 proposals currently paused awaiting Wax-Seal human approval.",
+          "items": {
+            "$ref": "#/$defs/PolicyCheckOutput"
+          },
+          "title": "Pending Wax Seal Actions",
+          "type": "array"
+        },
+        "reliability_highlights": {
+          "description": "Verified golden-signal snapshots included in the briefing.",
+          "items": {
+            "$ref": "#/$defs/ServiceHealthOutput"
+          },
+          "title": "Reliability Highlights",
+          "type": "array"
+        },
+        "rightsizing_options": {
+          "description": "Simulated FinOps rightsizing options with reliability risk scores.",
+          "items": {
+            "$ref": "#/$defs/RightsizingSimulationOutput"
+          },
+          "title": "Rightsizing Options",
+          "type": "array"
+        },
+        "root_cause_analysis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RootCauseAnalysisOutput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional multi-signal causal analysis."
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Highest severity observed across scope.",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "slo_highlights": {
+          "description": "Verified SLO burn-rate summaries included in the briefing.",
+          "items": {
+            "$ref": "#/$defs/SloBurnOutput"
+          },
+          "title": "Slo Highlights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "briefing_id",
+        "greeting",
+        "headline",
+        "severity",
+        "affected_services",
+        "affected_regions",
+        "executive_summary",
+        "citations",
+        "next_steps",
+        "generated_at_utc"
+      ],
+      "title": "ExecutiveBriefing",
+      "type": "object"
+    },
+    "PolicyCheckOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for deterministic constitutional policy evaluation.",
+      "properties": {
+        "autonomy_tier": {
+          "description": "Classified autonomy tier.",
+          "enum": [
+            "tier_0_read_only",
+            "tier_1_advisory",
+            "tier_2_human_gated",
+            "tier_3_prohibited"
+          ],
+          "title": "Autonomy Tier",
+          "type": "string"
+        },
+        "constitution_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Constitution version enforced.",
+          "title": "Constitution Version",
+          "type": "string"
+        },
+        "denial_reasons": {
+          "description": "Explicit denial reasons when verdict == 'deny'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Denial Reasons",
+          "type": "array"
+        },
+        "evaluated_at_utc": {
+          "description": "UTC timestamp of policy check.",
+          "format": "date-time",
+          "title": "Evaluated At Utc",
+          "type": "string"
+        },
+        "proposal_id": {
+          "description": "Evaluated proposal ID.",
+          "pattern": "^prop-[a-z0-9-]{3,48}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "requires_wax_seal_approval": {
+          "description": "Whether explicit Wax-Seal human approval is required before execution.",
+          "title": "Requires Wax Seal Approval",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "triggered_articles": {
+          "description": "Constitutional articles triggered by this evaluation.",
+          "items": {
+            "enum": [
+              "ART-01",
+              "ART-02",
+              "ART-03",
+              "ART-04",
+              "ART-05",
+              "ART-06",
+              "ART-07"
+            ],
+            "type": "string"
+          },
+          "title": "Triggered Articles",
+          "type": "array"
+        },
+        "verdict": {
+          "description": "Final policy verdict.",
+          "enum": [
+            "allow",
+            "require_human_approval",
+            "deny"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "autonomy_tier",
+        "verdict",
+        "requires_wax_seal_approval",
+        "evaluated_at_utc"
+      ],
+      "title": "PolicyCheckOutput",
+      "type": "object"
+    },
+    "RightsizingSimulationOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for a simulated rightsizing recommendation.",
+      "properties": {
+        "current_replicas": {
+          "description": "Current replica count.",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Current Replicas",
+          "type": "integer"
+        },
+        "dry_run_command_preview": {
+          "description": "Synthetic dry-run CLI command preview.",
+          "maxLength": 300,
+          "minLength": 5,
+          "title": "Dry Run Command Preview",
+          "type": "string"
+        },
+        "estimated_monthly_cost_delta_usd": {
+          "description": "Signed monthly USD delta (negative indicates savings).",
+          "maximum": 500000.0,
+          "minimum": -500000.0,
+          "title": "Estimated Monthly Cost Delta Usd",
+          "type": "number"
+        },
+        "projected_cpu_utilization_pct": {
+          "description": "Projected steady-state CPU saturation after rightsizing.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Projected Cpu Utilization Pct",
+          "type": "number"
+        },
+        "proposed_replicas": {
+          "description": "Simulated target replica count.",
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Proposed Replicas",
+          "type": "integer"
+        },
+        "region": {
+          "description": "Simulated Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "reliability_risk": {
+          "description": "Assessed reliability risk on SLO error budget.",
+          "enum": [
+            "none",
+            "low",
+            "moderate",
+            "high"
+          ],
+          "title": "Reliability Risk",
+          "type": "string"
+        },
+        "requires_wax_seal_approval": {
+          "description": "Whether applying this change mandates Wax-Seal human approval.",
+          "title": "Requires Wax Seal Approval",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Simulated Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "simulated_at_utc": {
+          "description": "UTC timestamp of simulation.",
+          "format": "date-time",
+          "title": "Simulated At Utc",
+          "type": "string"
+        },
+        "simulation_id": {
+          "description": "Unique rightsizing simulation identifier.",
+          "pattern": "^sim-[a-z0-9-]{3,48}$",
+          "title": "Simulation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "simulation_id",
+        "service",
+        "region",
+        "current_replicas",
+        "proposed_replicas",
+        "estimated_monthly_cost_delta_usd",
+        "projected_cpu_utilization_pct",
+        "reliability_risk",
+        "requires_wax_seal_approval",
+        "dry_run_command_preview",
+        "simulated_at_utc"
+      ],
+      "title": "RightsizingSimulationOutput",
+      "type": "object"
+    },
+    "RootCauseAnalysisOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for ranked multi-signal root-cause analysis.",
+      "properties": {
+        "analysis_id": {
+          "description": "Unique root-cause analysis ID.",
+          "pattern": "^rca-[a-z0-9-]{3,48}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "analyzed_at_utc": {
+          "description": "UTC timestamp of causal synthesis.",
+          "format": "date-time",
+          "title": "Analyzed At Utc",
+          "type": "string"
+        },
+        "blast_radius_services": {
+          "description": "Observatory services affected directly or transitively.",
+          "items": {
+            "enum": [
+              "starlight-checkout",
+              "moonbeam-ledger",
+              "nebula-auth",
+              "phoenix-cache",
+              "aurora-stream"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Blast Radius Services",
+          "type": "array"
+        },
+        "hypotheses": {
+          "description": "Ranked hypotheses ordered from highest to lowest confidence.",
+          "items": {
+            "$ref": "#/$defs/RootCauseHypothesisEntry"
+          },
+          "minItems": 1,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "recommended_runbook_ids": {
+          "description": "Referenced Observatory runbook IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Runbook Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "blast_radius_services",
+        "hypotheses",
+        "analyzed_at_utc"
+      ],
+      "title": "RootCauseAnalysisOutput",
+      "type": "object"
+    },
+    "RootCauseHypothesisEntry": {
+      "additionalProperties": false,
+      "description": "Evidence-backed causal hypothesis produced by ``root_cause_architect``.",
+      "properties": {
+        "confidence": {
+          "description": "Calibrated probability estimate.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "disconfirming_checks": {
+          "description": "Concrete diagnostic checks that would falsify this hypothesis.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Disconfirming Checks",
+          "type": "array"
+        },
+        "hypothesis_id": {
+          "description": "Hypothesis identifier.",
+          "pattern": "^hyp-[a-z0-9-]{3,48}$",
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Causal explanation.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Summary",
+          "type": "string"
+        },
+        "supporting_source_ids": {
+          "description": "Grounded source_id references supporting this hypothesis.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supporting Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "summary",
+        "confidence",
+        "supporting_source_ids",
+        "disconfirming_checks"
+      ],
+      "title": "RootCauseHypothesisEntry",
+      "type": "object"
+    },
+    "ServiceHealthOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for synthetic service golden-signal telemetry.",
+      "properties": {
+        "active_replicas": {
+          "description": "Active synthetic serving replicas.",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Active Replicas",
+          "type": "integer"
+        },
+        "availability_pct": {
+          "description": "Observed request success availability percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Availability Pct",
+          "type": "number"
+        },
+        "cpu_utilization_pct": {
+          "description": "Mean CPU saturation percentage across active replicas.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Cpu Utilization Pct",
+          "type": "number"
+        },
+        "error_rate_pct": {
+          "description": "5xx error rate percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Error Rate Pct",
+          "type": "number"
+        },
+        "memory_utilization_pct": {
+          "description": "Mean memory saturation percentage across active replicas.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Memory Utilization Pct",
+          "type": "number"
+        },
+        "p50_latency_ms": {
+          "description": "Median latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P50 Latency Ms",
+          "type": "number"
+        },
+        "p95_latency_ms": {
+          "description": "95th percentile latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P95 Latency Ms",
+          "type": "number"
+        },
+        "p99_latency_ms": {
+          "description": "99th percentile latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P99 Latency Ms",
+          "type": "number"
+        },
+        "region": {
+          "description": "Evaluated Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "requests_per_second": {
+          "description": "Observed synthetic throughput in requests/sec.",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Requests Per Second",
+          "type": "number"
+        },
+        "sampled_at_utc": {
+          "description": "UTC timestamp of the snapshot.",
+          "format": "date-time",
+          "title": "Sampled At Utc",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Evaluated Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded synthetic telemetry citation identifier.",
+          "pattern": "^metric:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Normalized operational health state.",
+          "enum": [
+            "nominal",
+            "degraded",
+            "critical",
+            "recovering"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "window": {
+          "description": "Aggregation window represented.",
+          "enum": [
+            "15m",
+            "1h",
+            "6h",
+            "24h",
+            "7d",
+            "30d"
+          ],
+          "title": "Window",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "window",
+        "status",
+        "availability_pct",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "p99_latency_ms",
+        "error_rate_pct",
+        "requests_per_second",
+        "active_replicas",
+        "cpu_utilization_pct",
+        "memory_utilization_pct",
+        "source_id",
+        "sampled_at_utc"
+      ],
+      "title": "ServiceHealthOutput",
+      "type": "object"
+    },
+    "SloBurnOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for multi-window SLO burn-rate analysis.",
+      "properties": {
+        "alert_state": {
+          "description": "SLO burn alert classification.",
+          "enum": [
+            "healthy",
+            "fast_burn_warning",
+            "critical_exhaustion"
+          ],
+          "title": "Alert State",
+          "type": "string"
+        },
+        "burn_rate_1h": {
+          "description": "1-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 1H",
+          "type": "number"
+        },
+        "burn_rate_24h": {
+          "description": "24-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 24H",
+          "type": "number"
+        },
+        "burn_rate_6h": {
+          "description": "6-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 6H",
+          "type": "number"
+        },
+        "error_budget_remaining_pct": {
+          "description": "Remaining 30-day rolling error budget percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Error Budget Remaining Pct",
+          "type": "number"
+        },
+        "evaluated_at_utc": {
+          "description": "UTC timestamp of SLO burn calculation.",
+          "format": "date-time",
+          "title": "Evaluated At Utc",
+          "type": "string"
+        },
+        "projected_exhaustion_hours": {
+          "anyOf": [
+            {
+              "maximum": 8760.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Projected hours until budget exhaustion at current burn rate, if burning.",
+          "title": "Projected Exhaustion Hours"
+        },
+        "region": {
+          "description": "Evaluated Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Evaluated Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "slo_target_pct": {
+          "description": "Configured 30-day rolling availability SLO target.",
+          "maximum": 100.0,
+          "minimum": 95.0,
+          "title": "Slo Target Pct",
+          "type": "number"
+        },
+        "source_id": {
+          "description": "Grounded SLO ledger citation identifier.",
+          "pattern": "^slo:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "slo_target_pct",
+        "error_budget_remaining_pct",
+        "burn_rate_1h",
+        "burn_rate_6h",
+        "burn_rate_24h",
+        "alert_state",
+        "source_id",
+        "evaluated_at_utc"
+      ],
+      "title": "SloBurnOutput",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/draft_executive_briefing_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict output contract for ``draft_executive_observatory_briefing``.",
+  "properties": {
+    "audience": {
+      "description": "Target audience applied.",
+      "enum": [
+        "executive",
+        "sre_oncall",
+        "finops_board"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "briefing": {
+      "$ref": "#/$defs/ExecutiveBriefing",
+      "description": "Schema-validated ExecutiveBriefing record."
+    },
+    "estimated_savings_usd": {
+      "description": "Verified monthly USD savings.",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Estimated Savings Usd",
+      "type": "number"
+    },
+    "markdown_report": {
+      "description": "Formatted Markdown executive dispatch.",
+      "minLength": 20,
+      "title": "Markdown Report",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "const": "ok",
+      "default": "ok",
+      "description": "Execution status.",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audience",
+    "estimated_savings_usd",
+    "briefing",
+    "markdown_report"
+  ],
+  "title": "DraftExecutiveBriefingOutput",
+  "type": "object"
+}

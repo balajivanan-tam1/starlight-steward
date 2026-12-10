@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "GovernanceVerdict": {
+      "description": "Deterministic policy decision emitted by the Constitution Policy Engine.",
+      "enum": [
+        "allow",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "GovernanceVerdict",
+      "type": "string"
+    },
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/audit_log_envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured governance audit record for OpenTelemetry and SQLite event trails.",
+  "properties": {
+    "action": {
+      "description": "Evaluated tool or policy action.",
+      "maxLength": 128,
+      "minLength": 2,
+      "title": "Action",
+      "type": "string"
+    },
+    "agent_name": {
+      "description": "Acting agent identifier.",
+      "maxLength": 64,
+      "minLength": 2,
+      "title": "Agent Name",
+      "type": "string"
+    },
+    "event_id": {
+      "description": "Unique audit event ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "description": "Non-sensitive primitive audit metadata.",
+      "title": "Metadata",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObservatoryRegion"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Synthetic region targeted, if applicable."
+    },
+    "target_service": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObservatoryService"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Synthetic service targeted, if applicable."
+    },
+    "timestamp_utc": {
+      "description": "UTC timestamp of the audit event.",
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "trace_id": {
+      "description": "Correlated trace identifier.",
+      "maxLength": 128,
+      "minLength": 3,
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/GovernanceVerdict",
+      "description": "Governance verdict applied."
+    }
+  },
+  "required": [
+    "event_id",
+    "trace_id",
+    "agent_name",
+    "action",
+    "verdict",
+    "timestamp_utc"
+  ],
+  "title": "AuditLogEnvelope",
+  "type": "object"
+}

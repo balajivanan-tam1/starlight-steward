@@ -1,0 +1,183 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/emergency_traffic_failover_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict output contract for ``execute_emergency_traffic_failover``.",
+  "properties": {
+    "after_state": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "description": "Post-mutation synthetic routing weights and latency.",
+      "title": "After State",
+      "type": "object"
+    },
+    "approver_handle": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Synthetic operator handle who approved or vetoed the failover.",
+      "title": "Approver Handle"
+    },
+    "before_state": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "description": "Pre-mutation synthetic routing weights and latency.",
+      "title": "Before State",
+      "type": "object"
+    },
+    "blast_radius_summary": {
+      "additionalProperties": true,
+      "description": "Projected blast-radius payload delivered to human approver.",
+      "title": "Blast Radius Summary",
+      "type": "object"
+    },
+    "hint": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Wax-Seal prompt hint when status == 'awaiting_human_confirmation'.",
+      "title": "Hint"
+    },
+    "proposal_id": {
+      "description": "Unique failover proposal identifier.",
+      "pattern": "^prop-[a-z0-9-]{3,48}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "receipt_id": {
+      "anyOf": [
+        {
+          "pattern": "^rcpt-[a-z0-9-]{4,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Execution audit receipt ID when status == 'executed'.",
+      "title": "Receipt Id"
+    },
+    "recorded_at_utc": {
+      "description": "UTC timestamp of tool outcome.",
+      "format": "date-time",
+      "title": "Recorded At Utc",
+      "type": "string"
+    },
+    "rollback_plan": {
+      "description": "Concrete rollback instruction to restore original routing.",
+      "maxLength": 800,
+      "minLength": 15,
+      "title": "Rollback Plan",
+      "type": "string"
+    },
+    "routing_mutated": {
+      "description": "True if and only if live regional traffic routing weights were mutated.",
+      "title": "Routing Mutated",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "description": "Dynamic HITL execution outcome.",
+      "enum": [
+        "executed",
+        "awaiting_human_confirmation",
+        "vetoed_by_operator"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "summary": {
+      "description": "Human-readable outcome summary.",
+      "maxLength": 800,
+      "minLength": 5,
+      "title": "Summary",
+      "type": "string"
+    },
+    "tool_name": {
+      "const": "execute_emergency_traffic_failover",
+      "default": "execute_emergency_traffic_failover",
+      "description": "Invoked tool identifier.",
+      "title": "Tool Name",
+      "type": "string"
+    },
+    "wax_seal_approval_id": {
+      "anyOf": [
+        {
+          "pattern": "^seal-[a-z0-9-]{4,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Recorded Wax-Seal approval or veto ID.",
+      "title": "Wax Seal Approval Id"
+    },
+    "wax_seal_required": {
+      "description": "True when Dynamic HITL Wax-Seal gate applied (shift > 10% or Tier-0 service).",
+      "title": "Wax Seal Required",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "proposal_id",
+    "wax_seal_required",
+    "routing_mutated",
+    "rollback_plan",
+    "summary",
+    "recorded_at_utc"
+  ],
+  "title": "EmergencyTrafficFailoverOutput",
+  "type": "object"
+}

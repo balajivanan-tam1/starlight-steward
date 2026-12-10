@@ -1,0 +1,160 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/outcome_record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured final outcome audit record persisted after an agent invocation.",
+  "properties": {
+    "citation_ids": {
+      "description": "Grounded synthetic source_ids cited in the final response.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Citation Ids",
+      "type": "array"
+    },
+    "critique_decision": {
+      "anyOf": [
+        {
+          "enum": [
+            "PASS",
+            "REVISE",
+            "BLOCK"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Final archmage_critic decision if critique loop ran.",
+      "title": "Critique Decision"
+    },
+    "duration_ms": {
+      "description": "End-to-end turn latency in ms.",
+      "maximum": 3600000.0,
+      "minimum": 0.0,
+      "title": "Duration Ms",
+      "type": "number"
+    },
+    "estimated_monthly_cost_delta_usd": {
+      "default": 0.0,
+      "description": "Aggregate estimated monthly USD delta of proposed or applied actions.",
+      "maximum": 500000.0,
+      "minimum": -500000.0,
+      "title": "Estimated Monthly Cost Delta Usd",
+      "type": "number"
+    },
+    "executing_agents": {
+      "description": "Specialist agents that contributed to this outcome.",
+      "items": {
+        "enum": [
+          "telemetry_scout",
+          "finops_alchemist",
+          "root_cause_architect",
+          "remediation_executor",
+          "observatory_scribe",
+          "archmage_critic"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Executing Agents",
+      "type": "array"
+    },
+    "intent_id": {
+      "description": "Linked IntentRecord identifier.",
+      "pattern": "^int-[a-z0-9-]{4,48}$",
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "outcome_id": {
+      "description": "Unique outcome audit identifier.",
+      "pattern": "^out-[a-z0-9-]{4,48}$",
+      "title": "Outcome Id",
+      "type": "string"
+    },
+    "policy_verdict": {
+      "description": "Highest-restriction constitutional verdict applied.",
+      "enum": [
+        "allow",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "Policy Verdict",
+      "type": "string"
+    },
+    "recorded_at_utc": {
+      "description": "UTC timestamp when the outcome was finalized.",
+      "format": "date-time",
+      "title": "Recorded At Utc",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "description": "Correlated ADK session identifier.",
+      "pattern": "^[A-Za-z0-9_.:-]{3,64}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Terminal invocation status.",
+      "enum": [
+        "completed",
+        "dry_run_completed",
+        "awaiting_wax_seal",
+        "refused",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "summary": {
+      "description": "Concise outcome description.",
+      "maxLength": 800,
+      "minLength": 5,
+      "title": "Summary",
+      "type": "string"
+    },
+    "tools_invoked": {
+      "description": "Ordered list of tool names executed during the turn.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tools Invoked",
+      "type": "array"
+    },
+    "wax_seal_approved": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human Wax-Seal decision if applicable (None when no Tier 2 gate applied).",
+      "title": "Wax Seal Approved"
+    }
+  },
+  "required": [
+    "outcome_id",
+    "intent_id",
+    "session_id",
+    "status",
+    "executing_agents",
+    "policy_verdict",
+    "duration_ms",
+    "summary",
+    "recorded_at_utc"
+  ],
+  "title": "OutcomeRecord",
+  "type": "object"
+}

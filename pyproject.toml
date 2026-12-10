@@ -1,0 +1,161 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "starlight-steward"
+version = "0.1.0"
+description = "Starlight Steward: a 100% synthetic, whimsical multi-agent reliability & FinOps concierge for The Grand Cloudspire Observatory built with Google ADK-Python."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "The Grand Cloudspire Observatory Contributors" },
+]
+keywords = [
+    "google-adk",
+    "multi-agent",
+    "sre",
+    "reliability",
+    "finops",
+    "synthetic",
+    "concierge",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "google-adk",
+    "google-genai",
+    "pydantic>=2.7",
+    "pydantic-settings",
+    "structlog",
+    "opentelemetry-api",
+    "opentelemetry-sdk",
+    "opentelemetry-exporter-otlp",
+    "aiosqlite",
+    "sqlalchemy[asyncio]",
+    "rich",
+    "python-dotenv",
+    "fastapi",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-secret-manager",
+    "google-cloud-dlp",
+    "opentelemetry-exporter-gcp-trace",
+    "google-cloud-logging",
+    "google-cloud-modelarmor",
+]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "httpx",
+]
+
+[project.scripts]
+starlight-console = "starlight_steward.cli.console:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["starlight_steward"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/starlight_steward",
+    "/schemas",
+    "/CONSTITUTION.md",
+    "/README.md",
+    "/pyproject.toml",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint.isort]
+known-first-party = ["starlight_steward"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "T20",  # flake8-print (forbids bare print() calls)
+    "S",    # flake8-bandit (basic security hygiene)
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "E501",  # handled by formatter / long prose strings in constitution & docstrings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",  # pytest uses assert
+    "S105",  # synthetic test placeholder secret strings
+    "S106",  # synthetic test placeholder secret args
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+packages = ["starlight_steward", "tests"]
+
+[[tool.mypy.overrides]]
+module = [
+    "google.cloud.*",
+    "google.adk.*",
+    "google.genai.*",
+    "opentelemetry.*",
+    "aiosqlite.*",
+    "jsonschema.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "unit: fast deterministic unit tests (no network or live LLM calls)",
+    "schema: JSON Schema contract and drift verification tests",
+]

@@ -1,0 +1,391 @@
+{
+  "$defs": {
+    "IncidentSignalItem": {
+      "additionalProperties": false,
+      "description": "Individual synthetic watchtower alert entry.",
+      "properties": {
+        "detected_at_utc": {
+          "description": "UTC timestamp when the signal fired.",
+          "format": "date-time",
+          "title": "Detected At Utc",
+          "type": "string"
+        },
+        "region": {
+          "description": "Affected Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "service": {
+          "description": "Affected Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Alert severity level.",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "signal_id": {
+          "description": "Synthetic alert signal identifier.",
+          "pattern": "^sig-[a-z0-9-]{3,48}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "symptom": {
+          "description": "Observed synthetic symptom.",
+          "maxLength": 600,
+          "minLength": 5,
+          "title": "Symptom",
+          "type": "string"
+        },
+        "title": {
+          "description": "Concise alert title.",
+          "maxLength": 160,
+          "minLength": 4,
+          "title": "Title",
+          "type": "string"
+        },
+        "trace_sample_id": {
+          "anyOf": [
+            {
+              "pattern": "^trc-[a-z0-9-]{4,48}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional correlated synthetic distributed trace ID.",
+          "title": "Trace Sample Id"
+        }
+      },
+      "required": [
+        "signal_id",
+        "service",
+        "region",
+        "severity",
+        "title",
+        "symptom",
+        "detected_at_utc"
+      ],
+      "title": "IncidentSignalItem",
+      "type": "object"
+    },
+    "UpstreamDriverDetail": {
+      "additionalProperties": false,
+      "description": "Correlated degraded upstream Observatory dependency detail.",
+      "properties": {
+        "cache_hit_ratio_pct": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cache hit ratio %, if cache service.",
+          "title": "Cache Hit Ratio Pct"
+        },
+        "cpu_utilization_pct": {
+          "description": "Upstream CPU %.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Cpu Utilization Pct",
+          "type": "number"
+        },
+        "evictions_per_second": {
+          "anyOf": [
+            {
+              "maximum": 1000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Evictions/sec, if cache service.",
+          "title": "Evictions Per Second"
+        },
+        "memory_utilization_pct": {
+          "description": "Upstream memory %.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Memory Utilization Pct",
+          "type": "number"
+        },
+        "p99_latency_ms": {
+          "description": "Upstream p99 latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P99 Latency Ms",
+          "type": "number"
+        },
+        "region": {
+          "description": "Region of the upstream dependency.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded upstream metric citation ID.",
+          "pattern": "^metric:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Health state of the upstream dependency.",
+          "enum": [
+            "nominal",
+            "degraded",
+            "critical",
+            "recovering"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "upstream_service": {
+          "description": "Upstream dependency service name.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Upstream Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "upstream_service",
+        "region",
+        "status",
+        "p99_latency_ms",
+        "cpu_utilization_pct",
+        "memory_utilization_pct",
+        "source_id"
+      ],
+      "title": "UpstreamDriverDetail",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/diagnose_latency_anomaly_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict output contract for ``diagnose_service_latency_anomaly``.",
+  "properties": {
+    "anomaly_detected": {
+      "description": "True if latency anomaly or degradation detected.",
+      "title": "Anomaly Detected",
+      "type": "boolean"
+    },
+    "baseline_p99_ms": {
+      "description": "Nominal baseline p99 in ms.",
+      "exclusiveMinimum": 0.0,
+      "maximum": 60000.0,
+      "title": "Baseline P99 Ms",
+      "type": "number"
+    },
+    "blast_radius_services": {
+      "description": "Directly and transitively impacted Observatory services.",
+      "items": {
+        "enum": [
+          "starlight-checkout",
+          "moonbeam-ledger",
+          "nebula-auth",
+          "phoenix-cache",
+          "aurora-stream"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Blast Radius Services",
+      "type": "array"
+    },
+    "citations": {
+      "description": "Grounded citation IDs.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "correlated_signals": {
+      "description": "Correlated active watchtower incident signals.",
+      "items": {
+        "$ref": "#/$defs/IncidentSignalItem"
+      },
+      "title": "Correlated Signals",
+      "type": "array"
+    },
+    "diagnosed_at_utc": {
+      "description": "UTC timestamp of diagnosis.",
+      "format": "date-time",
+      "title": "Diagnosed At Utc",
+      "type": "string"
+    },
+    "error_budget_remaining_pct": {
+      "description": "Remaining 30-day SLO error budget %.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Error Budget Remaining Pct",
+      "type": "number"
+    },
+    "healthy_failover_candidates": {
+      "description": "Healthy Observatory regions eligible for failover.",
+      "items": {
+        "enum": [
+          "sky-west1",
+          "sky-east4",
+          "aether-central1"
+        ],
+        "type": "string"
+      },
+      "title": "Healthy Failover Candidates",
+      "type": "array"
+    },
+    "observed_p99_ms": {
+      "description": "Observed p99 latency in ms.",
+      "maximum": 60000.0,
+      "minimum": 0.0,
+      "title": "Observed P99 Ms",
+      "type": "number"
+    },
+    "p99_multiplier": {
+      "description": "Observed/baseline p99 ratio.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "P99 Multiplier",
+      "type": "number"
+    },
+    "region": {
+      "description": "Diagnosed Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sensitivity_tier": {
+      "description": "Sensitivity tier applied.",
+      "enum": [
+        "relaxed",
+        "standard",
+        "strict"
+      ],
+      "title": "Sensitivity Tier",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Diagnosed Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "severity": {
+      "description": "Normalized diagnostic severity.",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "slo_burn_rate_1h": {
+      "description": "1h SLO burn-rate multiplier.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Slo Burn Rate 1H",
+      "type": "number"
+    },
+    "status": {
+      "const": "ok",
+      "default": "ok",
+      "description": "Execution status.",
+      "title": "Status",
+      "type": "string"
+    },
+    "threshold_p99_ms": {
+      "description": "Applied alert threshold in ms.",
+      "exclusiveMinimum": 0.0,
+      "maximum": 60000.0,
+      "title": "Threshold P99 Ms",
+      "type": "number"
+    },
+    "upstream_drivers": {
+      "description": "Correlated degraded upstream dependencies.",
+      "items": {
+        "$ref": "#/$defs/UpstreamDriverDetail"
+      },
+      "title": "Upstream Drivers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "service_name",
+    "region",
+    "sensitivity_tier",
+    "anomaly_detected",
+    "severity",
+    "observed_p99_ms",
+    "baseline_p99_ms",
+    "threshold_p99_ms",
+    "p99_multiplier",
+    "slo_burn_rate_1h",
+    "error_budget_remaining_pct",
+    "blast_radius_services",
+    "citations",
+    "diagnosed_at_utc"
+  ],
+  "title": "DiagnoseLatencyAnomalyOutput",
+  "type": "object"
+}

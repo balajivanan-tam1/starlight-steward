@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "IncidentSignalItem": {
+      "additionalProperties": false,
+      "description": "Individual synthetic watchtower alert entry.",
+      "properties": {
+        "detected_at_utc": {
+          "description": "UTC timestamp when the signal fired.",
+          "format": "date-time",
+          "title": "Detected At Utc",
+          "type": "string"
+        },
+        "region": {
+          "description": "Affected Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "service": {
+          "description": "Affected Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Alert severity level.",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "signal_id": {
+          "description": "Synthetic alert signal identifier.",
+          "pattern": "^sig-[a-z0-9-]{3,48}$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "symptom": {
+          "description": "Observed synthetic symptom.",
+          "maxLength": 600,
+          "minLength": 5,
+          "title": "Symptom",
+          "type": "string"
+        },
+        "title": {
+          "description": "Concise alert title.",
+          "maxLength": 160,
+          "minLength": 4,
+          "title": "Title",
+          "type": "string"
+        },
+        "trace_sample_id": {
+          "anyOf": [
+            {
+              "pattern": "^trc-[a-z0-9-]{4,48}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional correlated synthetic distributed trace ID.",
+          "title": "Trace Sample Id"
+        }
+      },
+      "required": [
+        "signal_id",
+        "service",
+        "region",
+        "severity",
+        "title",
+        "symptom",
+        "detected_at_utc"
+      ],
+      "title": "IncidentSignalItem",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/incident_signals_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for synthetic watchtower incident signal queries.",
+  "properties": {
+    "queried_at_utc": {
+      "description": "UTC timestamp when signals were fetched.",
+      "format": "date-time",
+      "title": "Queried At Utc",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signals": {
+      "description": "Matching synthetic watchtower alerts ordered by severity and recency.",
+      "items": {
+        "$ref": "#/$defs/IncidentSignalItem"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "total_count": {
+      "description": "Number of matching signals returned.",
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Total Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "total_count",
+    "queried_at_utc"
+  ],
+  "title": "IncidentSignalsOutput",
+  "type": "object"
+}

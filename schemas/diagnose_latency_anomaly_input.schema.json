@@ -1,0 +1,47 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/diagnose_latency_anomaly_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``diagnose_service_latency_anomaly``.",
+  "properties": {
+    "region": {
+      "default": "sky-west1",
+      "description": "Observatory region to inspect.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "sensitivity_tier": {
+      "default": "standard",
+      "description": "Anomaly detection sensitivity tier ('relaxed', 'standard', 'strict').",
+      "enum": [
+        "relaxed",
+        "standard",
+        "strict"
+      ],
+      "title": "Sensitivity Tier",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Observatory service to diagnose.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service_name"
+  ],
+  "title": "DiagnoseLatencyAnomalyInput",
+  "type": "object"
+}

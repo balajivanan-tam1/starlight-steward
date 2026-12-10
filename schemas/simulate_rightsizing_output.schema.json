@@ -1,0 +1,512 @@
+{
+  "$defs": {
+    "CostAnomalyOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for a detected synthetic FinOps spend anomaly.",
+      "properties": {
+        "anomaly_id": {
+          "description": "Synthetic cost anomaly identifier.",
+          "pattern": "^anom-[a-z0-9-]{3,48}$",
+          "title": "Anomaly Id",
+          "type": "string"
+        },
+        "baseline_daily_usd": {
+          "description": "Baseline daily USD.",
+          "maximum": 500000.0,
+          "minimum": 0.0,
+          "title": "Baseline Daily Usd",
+          "type": "number"
+        },
+        "delta_pct": {
+          "description": "Percent variance over baseline.",
+          "maximum": 10000.0,
+          "minimum": -100.0,
+          "title": "Delta Pct",
+          "type": "number"
+        },
+        "detected_at_utc": {
+          "description": "UTC timestamp of anomaly detection.",
+          "format": "date-time",
+          "title": "Detected At Utc",
+          "type": "string"
+        },
+        "likely_driver": {
+          "description": "Identified synthetic resource or traffic driver.",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Likely Driver",
+          "type": "string"
+        },
+        "observed_daily_usd": {
+          "description": "Observed daily USD.",
+          "maximum": 500000.0,
+          "minimum": 0.0,
+          "title": "Observed Daily Usd",
+          "type": "number"
+        },
+        "region": {
+          "description": "Affected Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Affected Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "severity": {
+          "description": "Anomaly fiscal severity.",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded billing anomaly citation identifier.",
+          "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "anomaly_id",
+        "service",
+        "region",
+        "severity",
+        "baseline_daily_usd",
+        "observed_daily_usd",
+        "delta_pct",
+        "likely_driver",
+        "source_id",
+        "detected_at_utc"
+      ],
+      "title": "CostAnomalyOutput",
+      "type": "object"
+    },
+    "RegionalRightsizingAudit": {
+      "additionalProperties": false,
+      "description": "Per-region FinOps utilization and rightsizing projection.",
+      "properties": {
+        "budget_cap_usd": {
+          "description": "Monthly service budget cap USD.",
+          "exclusiveMinimum": 0.0,
+          "maximum": 4000000.0,
+          "title": "Budget Cap Usd",
+          "type": "number"
+        },
+        "budget_utilization_pct": {
+          "description": "Budget utilization %.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Budget Utilization Pct",
+          "type": "number"
+        },
+        "current_cpu_pct": {
+          "description": "Current CPU saturation %.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Current Cpu Pct",
+          "type": "number"
+        },
+        "current_replicas": {
+          "description": "Current synthetic replicas.",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Current Replicas",
+          "type": "integer"
+        },
+        "ledger_source_id": {
+          "description": "Grounded billing ledger citation ID.",
+          "pattern": "^ledger:[a-z0-9-]+:[a-z0-9-]+:[A-Za-z0-9_-]+$",
+          "title": "Ledger Source Id",
+          "type": "string"
+        },
+        "monthly_spend_usd": {
+          "description": "Current monthly USD spend.",
+          "maximum": 4000000.0,
+          "minimum": 0.0,
+          "title": "Monthly Spend Usd",
+          "type": "number"
+        },
+        "recommended_replicas": {
+          "description": "Recommended synthetic replicas.",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Recommended Replicas",
+          "type": "integer"
+        },
+        "region": {
+          "description": "Audited Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "reliability_risk": {
+          "description": "Assessed SLO reliability risk.",
+          "enum": [
+            "none",
+            "low",
+            "moderate",
+            "high"
+          ],
+          "title": "Reliability Risk",
+          "type": "string"
+        },
+        "replica_rightsizing_savings_usd": {
+          "description": "Projected monthly replica rightsizing savings (USD).",
+          "maximum": 500000.0,
+          "minimum": 0.0,
+          "title": "Replica Rightsizing Savings Usd",
+          "type": "number"
+        },
+        "status": {
+          "description": "Service health state in this region.",
+          "enum": [
+            "nominal",
+            "degraded",
+            "critical",
+            "recovering"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region",
+        "status",
+        "current_replicas",
+        "recommended_replicas",
+        "current_cpu_pct",
+        "monthly_spend_usd",
+        "budget_cap_usd",
+        "budget_utilization_pct",
+        "replica_rightsizing_savings_usd",
+        "reliability_risk",
+        "ledger_source_id"
+      ],
+      "title": "RegionalRightsizingAudit",
+      "type": "object"
+    },
+    "ReservedCapacityPoolSummary": {
+      "additionalProperties": false,
+      "description": "Serialized summary of a synthetic reserved compute crystal capacity pool.",
+      "properties": {
+        "cluster_name": {
+          "description": "Crystal cluster name.",
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Cluster Name",
+          "type": "string"
+        },
+        "commitment_term": {
+          "description": "Commitment tier.",
+          "enum": [
+            "1y_standard",
+            "3y_constellation"
+          ],
+          "title": "Commitment Term",
+          "type": "string"
+        },
+        "idle_crystals": {
+          "description": "Idle wasted crystals.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Idle Crystals",
+          "type": "integer"
+        },
+        "monthly_committed_usd": {
+          "description": "Committed USD/month.",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Monthly Committed Usd",
+          "type": "number"
+        },
+        "notes": {
+          "description": "Pool utilization explanation.",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Notes",
+          "type": "string"
+        },
+        "pool_id": {
+          "description": "Reserved pool identifier.",
+          "pattern": "^pool-[a-z0-9-]{3,48}$",
+          "title": "Pool Id",
+          "type": "string"
+        },
+        "reallocation_eligible": {
+          "description": "Whether pool is eligible for reallocation.",
+          "title": "Reallocation Eligible",
+          "type": "boolean"
+        },
+        "region": {
+          "description": "Region hosting the crystal pool.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "reserved_crystals": {
+          "description": "Total reserved compute crystals.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Reserved Crystals",
+          "type": "integer"
+        },
+        "service": {
+          "description": "Owning Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "utilization_pct": {
+          "description": "Crystal utilization %.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Utilization Pct",
+          "type": "number"
+        },
+        "utilized_crystals": {
+          "description": "Actively utilized crystals.",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Utilized Crystals",
+          "type": "integer"
+        },
+        "wasted_monthly_usd": {
+          "description": "Stranded wasted USD/month.",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Wasted Monthly Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pool_id",
+        "cluster_name",
+        "service",
+        "region",
+        "reserved_crystals",
+        "utilized_crystals",
+        "idle_crystals",
+        "utilization_pct",
+        "monthly_committed_usd",
+        "wasted_monthly_usd",
+        "commitment_term",
+        "reallocation_eligible",
+        "notes"
+      ],
+      "title": "ReservedCapacityPoolSummary",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/simulate_rightsizing_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict output contract for ``simulate_capacity_rightsizing_savings``.",
+  "properties": {
+    "active_anomalies": {
+      "description": "Active FinOps spend anomalies for this service.",
+      "items": {
+        "$ref": "#/$defs/CostAnomalyOutput"
+      },
+      "title": "Active Anomalies",
+      "type": "array"
+    },
+    "citations": {
+      "description": "Grounded telemetry and ledger citations.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "commitment_optimization_bonus_monthly_usd": {
+      "description": "Additional monthly USD from commitment term optimization.",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Commitment Optimization Bonus Monthly Usd",
+      "type": "number"
+    },
+    "commitment_term_months": {
+      "description": "Commitment horizon in months.",
+      "enum": [
+        1,
+        12,
+        36
+      ],
+      "title": "Commitment Term Months",
+      "type": "integer"
+    },
+    "dry_run_only": {
+      "const": true,
+      "default": true,
+      "description": "Always True; non-mutating simulation.",
+      "title": "Dry Run Only",
+      "type": "boolean"
+    },
+    "estimated_monthly_savings_usd": {
+      "description": "Total projected monthly FinOps savings (USD).",
+      "maximum": 2000000.0,
+      "minimum": 0.0,
+      "title": "Estimated Monthly Savings Usd",
+      "type": "number"
+    },
+    "estimated_term_total_savings_usd": {
+      "description": "Total projected savings across commitment_term_months (USD).",
+      "maximum": 72000000.0,
+      "minimum": 0.0,
+      "title": "Estimated Term Total Savings Usd",
+      "type": "number"
+    },
+    "idle_reserved_pool_savings_monthly_usd": {
+      "description": "Reclaimable monthly USD from idle reserved crystal pools.",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Idle Reserved Pool Savings Monthly Usd",
+      "type": "number"
+    },
+    "overall_reliability_risk": {
+      "description": "Highest reliability risk across audited regions.",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "Overall Reliability Risk",
+      "type": "string"
+    },
+    "regional_audits": {
+      "description": "Per-region spend and rightsizing breakdown.",
+      "items": {
+        "$ref": "#/$defs/RegionalRightsizingAudit"
+      },
+      "minItems": 1,
+      "title": "Regional Audits",
+      "type": "array"
+    },
+    "replica_rightsizing_savings_monthly_usd": {
+      "description": "Monthly USD from low-risk replica rightsizing.",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Replica Rightsizing Savings Monthly Usd",
+      "type": "number"
+    },
+    "requires_wax_seal_approval": {
+      "description": "Whether committing these savings requires Wax-Seal HITL confirmation.",
+      "title": "Requires Wax Seal Approval",
+      "type": "boolean"
+    },
+    "reserved_capacity_pools": {
+      "description": "Reserved crystal capacity pools for this service.",
+      "items": {
+        "$ref": "#/$defs/ReservedCapacityPoolSummary"
+      },
+      "title": "Reserved Capacity Pools",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Simulated Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "simulated_at_utc": {
+      "description": "UTC timestamp of simulation.",
+      "format": "date-time",
+      "title": "Simulated At Utc",
+      "type": "string"
+    },
+    "status": {
+      "const": "ok",
+      "default": "ok",
+      "description": "Execution status.",
+      "title": "Status",
+      "type": "string"
+    },
+    "target_utilization_pct": {
+      "description": "Applied utilization target %.",
+      "maximum": 85.0,
+      "minimum": 25.0,
+      "title": "Target Utilization Pct",
+      "type": "number"
+    },
+    "total_current_monthly_spend_usd": {
+      "description": "Aggregate monthly spend across all 3 regions (USD).",
+      "maximum": 12000000.0,
+      "minimum": 0.0,
+      "title": "Total Current Monthly Spend Usd",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service_name",
+    "target_utilization_pct",
+    "commitment_term_months",
+    "total_current_monthly_spend_usd",
+    "idle_reserved_pool_savings_monthly_usd",
+    "replica_rightsizing_savings_monthly_usd",
+    "commitment_optimization_bonus_monthly_usd",
+    "estimated_monthly_savings_usd",
+    "estimated_term_total_savings_usd",
+    "overall_reliability_risk",
+    "requires_wax_seal_approval",
+    "regional_audits",
+    "citations",
+    "simulated_at_utc"
+  ],
+  "title": "SimulateRightsizingOutput",
+  "type": "object"
+}

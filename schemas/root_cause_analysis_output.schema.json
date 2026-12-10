@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "RootCauseHypothesisEntry": {
+      "additionalProperties": false,
+      "description": "Evidence-backed causal hypothesis produced by ``root_cause_architect``.",
+      "properties": {
+        "confidence": {
+          "description": "Calibrated probability estimate.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "disconfirming_checks": {
+          "description": "Concrete diagnostic checks that would falsify this hypothesis.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Disconfirming Checks",
+          "type": "array"
+        },
+        "hypothesis_id": {
+          "description": "Hypothesis identifier.",
+          "pattern": "^hyp-[a-z0-9-]{3,48}$",
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Causal explanation.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Summary",
+          "type": "string"
+        },
+        "supporting_source_ids": {
+          "description": "Grounded source_id references supporting this hypothesis.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supporting Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "summary",
+        "confidence",
+        "supporting_source_ids",
+        "disconfirming_checks"
+      ],
+      "title": "RootCauseHypothesisEntry",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/root_cause_analysis_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for ranked multi-signal root-cause analysis.",
+  "properties": {
+    "analysis_id": {
+      "description": "Unique root-cause analysis ID.",
+      "pattern": "^rca-[a-z0-9-]{3,48}$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "analyzed_at_utc": {
+      "description": "UTC timestamp of causal synthesis.",
+      "format": "date-time",
+      "title": "Analyzed At Utc",
+      "type": "string"
+    },
+    "blast_radius_services": {
+      "description": "Observatory services affected directly or transitively.",
+      "items": {
+        "enum": [
+          "starlight-checkout",
+          "moonbeam-ledger",
+          "nebula-auth",
+          "phoenix-cache",
+          "aurora-stream"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Blast Radius Services",
+      "type": "array"
+    },
+    "hypotheses": {
+      "description": "Ranked hypotheses ordered from highest to lowest confidence.",
+      "items": {
+        "$ref": "#/$defs/RootCauseHypothesisEntry"
+      },
+      "minItems": 1,
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "recommended_runbook_ids": {
+      "description": "Referenced Observatory runbook IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Recommended Runbook Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "blast_radius_services",
+    "hypotheses",
+    "analyzed_at_utc"
+  ],
+  "title": "RootCauseAnalysisOutput",
+  "type": "object"
+}

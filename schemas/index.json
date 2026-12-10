@@ -1,0 +1,385 @@
+{
+  "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+  "observatory": "The Grand Cloudspire Observatory",
+  "schema_count": 54,
+  "schemas": [
+    {
+      "file": "audit_log_envelope.schema.json",
+      "model": "AuditLogEnvelope",
+      "name": "audit_log_envelope",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/audit_log_envelope.schema.json",
+      "sha256": "cf63c9cde6e5d89c886846a32bfed2116040272829946082f79bc4ba9487bb3c"
+    },
+    {
+      "file": "commit_budget_reallocation_input.schema.json",
+      "model": "CommitBudgetReallocationInput",
+      "name": "commit_budget_reallocation_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/commit_budget_reallocation_input.schema.json",
+      "sha256": "eb29b42add57a5510f51c3f408a15fb05ce776c47b7e404bfaf6c49d35c165df"
+    },
+    {
+      "file": "commit_budget_reallocation_output.schema.json",
+      "model": "CommitBudgetReallocationOutput",
+      "name": "commit_budget_reallocation_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/commit_budget_reallocation_output.schema.json",
+      "sha256": "a8bec3bf75c1503f9d52fe12183ce3957a66b1f2da64842490a0e2b7a6f14fe4"
+    },
+    {
+      "file": "cost_anomaly_finding.schema.json",
+      "model": "CostAnomalyFinding",
+      "name": "cost_anomaly_finding",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/cost_anomaly_finding.schema.json",
+      "sha256": "cd1357ec0772fb312649d8c4c1f07dbefab1e81cc6e8c57deb5b580133f16b28"
+    },
+    {
+      "file": "cost_anomaly_input.schema.json",
+      "model": "CostAnomalyInput",
+      "name": "cost_anomaly_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/cost_anomaly_input.schema.json",
+      "sha256": "b16529cf223b27802238f1969464504bcb300b18fe0960821e0430ad9f02bbac"
+    },
+    {
+      "file": "cost_anomaly_output.schema.json",
+      "model": "CostAnomalyOutput",
+      "name": "cost_anomaly_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/cost_anomaly_output.schema.json",
+      "sha256": "4dc5c1db5573e9785b7d5ac40c2fc1466f863049900b1c0861bda13432de78fe"
+    },
+    {
+      "file": "cost_ledger_input.schema.json",
+      "model": "CostLedgerInput",
+      "name": "cost_ledger_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/cost_ledger_input.schema.json",
+      "sha256": "38e0aa3fadb2c7da6d83a4d8c199c321e048eb230f50cdb99270b87746f07ecc"
+    },
+    {
+      "file": "cost_ledger_output.schema.json",
+      "model": "CostLedgerOutput",
+      "name": "cost_ledger_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/cost_ledger_output.schema.json",
+      "sha256": "032b52f9edbb995c4213d628c9c61177a0577a4964488057357edf8ee94506ea"
+    },
+    {
+      "file": "critique_verdict.schema.json",
+      "model": "CritiqueVerdict",
+      "name": "critique_verdict",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/critique_verdict.schema.json",
+      "sha256": "3aad92397113a61feb344d237b7b626068d330ae228b055201f86df21715b313"
+    },
+    {
+      "file": "diagnose_latency_anomaly_input.schema.json",
+      "model": "DiagnoseLatencyAnomalyInput",
+      "name": "diagnose_latency_anomaly_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/diagnose_latency_anomaly_input.schema.json",
+      "sha256": "c22a51550175dc40d7acc7d669671a7eee9e205cc309fe5a9f32030421f7fef6"
+    },
+    {
+      "file": "diagnose_latency_anomaly_output.schema.json",
+      "model": "DiagnoseLatencyAnomalyOutput",
+      "name": "diagnose_latency_anomaly_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/diagnose_latency_anomaly_output.schema.json",
+      "sha256": "dce59ecdba42af2be31a2113278cb424f61361e0285e94e5b5ae208d71179b0a"
+    },
+    {
+      "file": "draft_executive_briefing_input.schema.json",
+      "model": "DraftExecutiveBriefingInput",
+      "name": "draft_executive_briefing_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/draft_executive_briefing_input.schema.json",
+      "sha256": "95da2ef9b78a7c588698634d99c08c2342dab2cb130d2e46a6251b66e33607a2"
+    },
+    {
+      "file": "draft_executive_briefing_output.schema.json",
+      "model": "DraftExecutiveBriefingOutput",
+      "name": "draft_executive_briefing_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/draft_executive_briefing_output.schema.json",
+      "sha256": "ae6e1e21e5c721c99921a328665627cf76eed47c6644c42d2572afa62376ba91"
+    },
+    {
+      "file": "emergency_traffic_failover_input.schema.json",
+      "model": "EmergencyTrafficFailoverInput",
+      "name": "emergency_traffic_failover_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/emergency_traffic_failover_input.schema.json",
+      "sha256": "eaaacaec797104d6f12da1c54a1c8758d71f509e5ff3ac986ce3d1b44e2b130b"
+    },
+    {
+      "file": "emergency_traffic_failover_output.schema.json",
+      "model": "EmergencyTrafficFailoverOutput",
+      "name": "emergency_traffic_failover_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/emergency_traffic_failover_output.schema.json",
+      "sha256": "8799552353950ad65feb97a9686bd2357d75a9d60eac1ca861671062b0afeb5b"
+    },
+    {
+      "file": "executive_briefing.schema.json",
+      "model": "ExecutiveBriefing",
+      "name": "executive_briefing",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/executive_briefing.schema.json",
+      "sha256": "762a2afe5b545922744c10594de748aa4dce93d9156c49f276f1caeff08fac64"
+    },
+    {
+      "file": "finops_audit_report.schema.json",
+      "model": "FinOpsAuditReport",
+      "name": "finops_audit_report",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/finops_audit_report.schema.json",
+      "sha256": "b33e6ecda7b7936e9389877ebd650be2ec42d244e74d641064d8874b3e72100f"
+    },
+    {
+      "file": "human_approval_record.schema.json",
+      "model": "HumanApprovalRecord",
+      "name": "human_approval_record",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/human_approval_record.schema.json",
+      "sha256": "9476a8a1952aca47a76aedc933a4249a698aadb3529c380c06f9e8e555a8d4cf"
+    },
+    {
+      "file": "incident_signals_input.schema.json",
+      "model": "IncidentSignalsInput",
+      "name": "incident_signals_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/incident_signals_input.schema.json",
+      "sha256": "ba5ad39ed779e72afa9e107cbc9303786c2d964bfd4c6d885d3c5a3a42a22092"
+    },
+    {
+      "file": "incident_signals_output.schema.json",
+      "model": "IncidentSignalsOutput",
+      "name": "incident_signals_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/incident_signals_output.schema.json",
+      "sha256": "4ccde0076f40b94d6ba0d8f4a574b53552f685ed5081f876a14b1c57adb45dc8"
+    },
+    {
+      "file": "inspect_telemetry_input.schema.json",
+      "model": "InspectTelemetryInput",
+      "name": "inspect_telemetry_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/inspect_telemetry_input.schema.json",
+      "sha256": "3d8a679ec1e6addddd690c938b1e81c360044770eebbd6a8f6e786a4b303951d"
+    },
+    {
+      "file": "inspect_telemetry_output.schema.json",
+      "model": "InspectTelemetryOutput",
+      "name": "inspect_telemetry_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/inspect_telemetry_output.schema.json",
+      "sha256": "7aa32b12129c6ebd3f20f65a1822f5cac4fc84c24573a6d6e34875cbb4fa9a61"
+    },
+    {
+      "file": "intent_record.schema.json",
+      "model": "IntentRecord",
+      "name": "intent_record",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/intent_record.schema.json",
+      "sha256": "4516fb312a7f573c411048de8fb447b4ebddc41d13b27a39442e4a79bf254efd"
+    },
+    {
+      "file": "outcome_record.schema.json",
+      "model": "OutcomeRecord",
+      "name": "outcome_record",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/outcome_record.schema.json",
+      "sha256": "1e1d7ec1a0b0e93ed14f2f7fb58eb79b5a260b0556615108263242d027fc5518"
+    },
+    {
+      "file": "policy_check_input.schema.json",
+      "model": "PolicyCheckInput",
+      "name": "policy_check_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/policy_check_input.schema.json",
+      "sha256": "f929aee0fb21ce1bdabfe001ba2b1183305873b0e99ab58d0ccdf281f4b4f25a"
+    },
+    {
+      "file": "policy_check_output.schema.json",
+      "model": "PolicyCheckOutput",
+      "name": "policy_check_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/policy_check_output.schema.json",
+      "sha256": "9b3117f5fb31730e9df523e88ac2095cd7eba44c2d65f985ab191085898750d8"
+    },
+    {
+      "file": "policy_evaluation_result.schema.json",
+      "model": "PolicyEvaluationResult",
+      "name": "policy_evaluation_result",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/policy_evaluation_result.schema.json",
+      "sha256": "921ca17eda1a50cd0844e598c19a7edf24fd6299bc5f5ab95207922aa74664bf"
+    },
+    {
+      "file": "regional_cost_breakdown.schema.json",
+      "model": "RegionalCostBreakdown",
+      "name": "regional_cost_breakdown",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/regional_cost_breakdown.schema.json",
+      "sha256": "c35c55f3ee115b085c6a02f0834a85a10ac678fa2b11e5e2f6aa259275e0cf58"
+    },
+    {
+      "file": "reliability_triage_report.schema.json",
+      "model": "ReliabilityTriageReport",
+      "name": "reliability_triage_report",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/reliability_triage_report.schema.json",
+      "sha256": "98931ab15f0f7ba7292d88459ca72b8136275dde07eeefc5642d75af0a11943a"
+    },
+    {
+      "file": "remediation_action_input.schema.json",
+      "model": "RemediationActionInput",
+      "name": "remediation_action_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/remediation_action_input.schema.json",
+      "sha256": "ee0e30b4f2eabea41eb7a19032150c044aed0acbbb4cdae2b2023a66d6d2539f"
+    },
+    {
+      "file": "remediation_action_output.schema.json",
+      "model": "RemediationActionOutput",
+      "name": "remediation_action_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/remediation_action_output.schema.json",
+      "sha256": "3d847c2c34aa97399644b1cf807ecb2e213b7a89d6f1137cfa18d16b3f15bb67"
+    },
+    {
+      "file": "remediation_execution_receipt.schema.json",
+      "model": "RemediationExecutionReceipt",
+      "name": "remediation_execution_receipt",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/remediation_execution_receipt.schema.json",
+      "sha256": "8849dfbb455520facf74f977c4799ef1c16c08bd1e5fb15f96f5afb9f7afe8aa"
+    },
+    {
+      "file": "remediation_proposal.schema.json",
+      "model": "RemediationProposal",
+      "name": "remediation_proposal",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/remediation_proposal.schema.json",
+      "sha256": "51091b190e95cb967c059b91825ef45ff4bebfc0c7dff35bc386866721b7b072"
+    },
+    {
+      "file": "retrieve_runbooks_input.schema.json",
+      "model": "RetrieveRunbooksInput",
+      "name": "retrieve_runbooks_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/retrieve_runbooks_input.schema.json",
+      "sha256": "627754a0c87083ff5707938322d47f5d56abcb779598115a8ee1f6a9a265e102"
+    },
+    {
+      "file": "retrieve_runbooks_output.schema.json",
+      "model": "RetrieveRunbooksOutput",
+      "name": "retrieve_runbooks_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/retrieve_runbooks_output.schema.json",
+      "sha256": "cc3aa4887fc0c0f8ec8eb1aa56bc930edda65c16ed6fc7e44a7b19831025da16"
+    },
+    {
+      "file": "rightsizing_recommendation.schema.json",
+      "model": "RightsizingRecommendation",
+      "name": "rightsizing_recommendation",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_recommendation.schema.json",
+      "sha256": "9615ae70fdd08849cd34fde02455a0bf8086ec94d076c8ba0189ac6a3ff42197"
+    },
+    {
+      "file": "rightsizing_simulation_input.schema.json",
+      "model": "RightsizingSimulationInput",
+      "name": "rightsizing_simulation_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_simulation_input.schema.json",
+      "sha256": "192fbe1df1ac1badab89f6b8b45f08c497be999f83867c9630531861ab388728"
+    },
+    {
+      "file": "rightsizing_simulation_output.schema.json",
+      "model": "RightsizingSimulationOutput",
+      "name": "rightsizing_simulation_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_simulation_output.schema.json",
+      "sha256": "a6b8957f020c95fc481597c08dee578bab16ccfe26e3dc5ca17de74ff8c5217b"
+    },
+    {
+      "file": "root_cause_analysis_input.schema.json",
+      "model": "RootCauseAnalysisInput",
+      "name": "root_cause_analysis_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/root_cause_analysis_input.schema.json",
+      "sha256": "99f10f82213c7f128c5545f447e4210451ae32fd05619b149165ba3e5c0b90a6"
+    },
+    {
+      "file": "root_cause_analysis_output.schema.json",
+      "model": "RootCauseAnalysisOutput",
+      "name": "root_cause_analysis_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/root_cause_analysis_output.schema.json",
+      "sha256": "77aaa0d05f185066608e703a5709be52a2304d41a6b555fbfc23115e89a267cd"
+    },
+    {
+      "file": "runbook_search_input.schema.json",
+      "model": "RunbookSearchInput",
+      "name": "runbook_search_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/runbook_search_input.schema.json",
+      "sha256": "614160821b14ed2e42709c77d057620656d23c18fae5730b877b8a4de18af43c"
+    },
+    {
+      "file": "runbook_search_output.schema.json",
+      "model": "RunbookSearchOutput",
+      "name": "runbook_search_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/runbook_search_output.schema.json",
+      "sha256": "9bbaafcd55a3ba96db6a5c1388b6917723468d5cba08d315b199add9347c350e"
+    },
+    {
+      "file": "service_health_input.schema.json",
+      "model": "ServiceHealthInput",
+      "name": "service_health_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/service_health_input.schema.json",
+      "sha256": "b319c674c33a230ab4190080658ecf1cf8055920da8e906c14ef92bffd632043"
+    },
+    {
+      "file": "service_health_output.schema.json",
+      "model": "ServiceHealthOutput",
+      "name": "service_health_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/service_health_output.schema.json",
+      "sha256": "4aa4935af2a6354c5dd0245d5dc72d90edd368b5771560ef512d17a5fe8acf43"
+    },
+    {
+      "file": "service_health_snapshot.schema.json",
+      "model": "ServiceHealthSnapshot",
+      "name": "service_health_snapshot",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/service_health_snapshot.schema.json",
+      "sha256": "a995ef1794d845ff759c51092638c41600df95b7b9e9af75ff304b6841cc7461"
+    },
+    {
+      "file": "simulate_rightsizing_input.schema.json",
+      "model": "SimulateRightsizingInput",
+      "name": "simulate_rightsizing_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/simulate_rightsizing_input.schema.json",
+      "sha256": "db8bfb2685ae4535992834c3961258b19ce57b2290bcc80a958792137b6bdbaa"
+    },
+    {
+      "file": "simulate_rightsizing_output.schema.json",
+      "model": "SimulateRightsizingOutput",
+      "name": "simulate_rightsizing_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/simulate_rightsizing_output.schema.json",
+      "sha256": "732d5d47e6eb04483c72e2c9bb44edde6df2a1ae341f2e5319161ad3e60ac495"
+    },
+    {
+      "file": "slo_burn_input.schema.json",
+      "model": "SloBurnInput",
+      "name": "slo_burn_input",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_input.schema.json",
+      "sha256": "adec94ce5d1fcce3f833474f5d3e9c2d8e29e6c56e86976154bcccd8513fd284"
+    },
+    {
+      "file": "slo_burn_output.schema.json",
+      "model": "SloBurnOutput",
+      "name": "slo_burn_output",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_output.schema.json",
+      "sha256": "954d5223608481bf99beac89f118bc5df9dc26a519dddb5596cad333e4b3cc59"
+    },
+    {
+      "file": "slo_burn_report.schema.json",
+      "model": "SLOBurnReport",
+      "name": "slo_burn_report",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_report.schema.json",
+      "sha256": "c41c26a2215b6b0acc33838b2b6b09a920ae1dab9504e606ef7064d57842e573"
+    },
+    {
+      "file": "steward_briefing.schema.json",
+      "model": "StewardBriefing",
+      "name": "steward_briefing",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/steward_briefing.schema.json",
+      "sha256": "7a3770e6e191866fd58e99af53308abdce7f3018dab4fb9c08e8f02169b020a1"
+    },
+    {
+      "file": "steward_constitution.schema.json",
+      "model": "StewardConstitution",
+      "name": "steward_constitution",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/steward_constitution.schema.json",
+      "sha256": "ec7a42541197bd7a49bdba786b40864ab8744829db8d2da5d91171e9b87ce763"
+    },
+    {
+      "file": "steward_request.schema.json",
+      "model": "StewardRequest",
+      "name": "steward_request",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/steward_request.schema.json",
+      "sha256": "a6bee357ec82cad032d8ab141c3130ffc6ebe93953649710b42079d7a347ca72"
+    },
+    {
+      "file": "tool_recovery_envelope.schema.json",
+      "model": "ToolRecoveryEnvelope",
+      "name": "tool_recovery_envelope",
+      "schema_id": "https://cloudspire-observatory.synthetic/schemas/tool_recovery_envelope.schema.json",
+      "sha256": "2f3091c39eb77789f7dad7ce3069fe983bce0191a4b78a1b6dcb0df29ca63c36"
+    }
+  ]
+}

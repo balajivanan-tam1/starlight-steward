@@ -1,0 +1,155 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/service_health_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for synthetic service golden-signal telemetry.",
+  "properties": {
+    "active_replicas": {
+      "description": "Active synthetic serving replicas.",
+      "maximum": 500,
+      "minimum": 0,
+      "title": "Active Replicas",
+      "type": "integer"
+    },
+    "availability_pct": {
+      "description": "Observed request success availability percentage.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Availability Pct",
+      "type": "number"
+    },
+    "cpu_utilization_pct": {
+      "description": "Mean CPU saturation percentage across active replicas.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Cpu Utilization Pct",
+      "type": "number"
+    },
+    "error_rate_pct": {
+      "description": "5xx error rate percentage.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Error Rate Pct",
+      "type": "number"
+    },
+    "memory_utilization_pct": {
+      "description": "Mean memory saturation percentage across active replicas.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Memory Utilization Pct",
+      "type": "number"
+    },
+    "p50_latency_ms": {
+      "description": "Median latency in ms.",
+      "maximum": 60000.0,
+      "minimum": 0.0,
+      "title": "P50 Latency Ms",
+      "type": "number"
+    },
+    "p95_latency_ms": {
+      "description": "95th percentile latency in ms.",
+      "maximum": 60000.0,
+      "minimum": 0.0,
+      "title": "P95 Latency Ms",
+      "type": "number"
+    },
+    "p99_latency_ms": {
+      "description": "99th percentile latency in ms.",
+      "maximum": 60000.0,
+      "minimum": 0.0,
+      "title": "P99 Latency Ms",
+      "type": "number"
+    },
+    "region": {
+      "description": "Evaluated Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "requests_per_second": {
+      "description": "Observed synthetic throughput in requests/sec.",
+      "maximum": 1000000.0,
+      "minimum": 0.0,
+      "title": "Requests Per Second",
+      "type": "number"
+    },
+    "sampled_at_utc": {
+      "description": "UTC timestamp of the snapshot.",
+      "format": "date-time",
+      "title": "Sampled At Utc",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service": {
+      "description": "Evaluated Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Grounded synthetic telemetry citation identifier.",
+      "pattern": "^metric:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Normalized operational health state.",
+      "enum": [
+        "nominal",
+        "degraded",
+        "critical",
+        "recovering"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "window": {
+      "description": "Aggregation window represented.",
+      "enum": [
+        "15m",
+        "1h",
+        "6h",
+        "24h",
+        "7d",
+        "30d"
+      ],
+      "title": "Window",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "window",
+    "status",
+    "availability_pct",
+    "p50_latency_ms",
+    "p95_latency_ms",
+    "p99_latency_ms",
+    "error_rate_pct",
+    "requests_per_second",
+    "active_replicas",
+    "cpu_utilization_pct",
+    "memory_utilization_pct",
+    "source_id",
+    "sampled_at_utc"
+  ],
+  "title": "ServiceHealthOutput",
+  "type": "object"
+}

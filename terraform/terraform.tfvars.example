@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars locally (gitignored) and populate with your GCP project values.
+# NEVER commit real project secrets or terraform.tfvars to source control.
+
+project_id         = "your-gcp-project-id"
+region             = "us-central1"
+environment        = "dev"
+github_repo        = "your-github-org/starlight-steward"
+enable_cloud_dlp   = false
+enable_model_armor = false

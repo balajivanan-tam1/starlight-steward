@@ -1,0 +1,115 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_simulation_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for a simulated rightsizing recommendation.",
+  "properties": {
+    "current_replicas": {
+      "description": "Current replica count.",
+      "maximum": 500,
+      "minimum": 0,
+      "title": "Current Replicas",
+      "type": "integer"
+    },
+    "dry_run_command_preview": {
+      "description": "Synthetic dry-run CLI command preview.",
+      "maxLength": 300,
+      "minLength": 5,
+      "title": "Dry Run Command Preview",
+      "type": "string"
+    },
+    "estimated_monthly_cost_delta_usd": {
+      "description": "Signed monthly USD delta (negative indicates savings).",
+      "maximum": 500000.0,
+      "minimum": -500000.0,
+      "title": "Estimated Monthly Cost Delta Usd",
+      "type": "number"
+    },
+    "projected_cpu_utilization_pct": {
+      "description": "Projected steady-state CPU saturation after rightsizing.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Projected Cpu Utilization Pct",
+      "type": "number"
+    },
+    "proposed_replicas": {
+      "description": "Simulated target replica count.",
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Proposed Replicas",
+      "type": "integer"
+    },
+    "region": {
+      "description": "Simulated Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "reliability_risk": {
+      "description": "Assessed reliability risk on SLO error budget.",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "Reliability Risk",
+      "type": "string"
+    },
+    "requires_wax_seal_approval": {
+      "description": "Whether applying this change mandates Wax-Seal human approval.",
+      "title": "Requires Wax Seal Approval",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service": {
+      "description": "Simulated Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "simulated_at_utc": {
+      "description": "UTC timestamp of simulation.",
+      "format": "date-time",
+      "title": "Simulated At Utc",
+      "type": "string"
+    },
+    "simulation_id": {
+      "description": "Unique rightsizing simulation identifier.",
+      "pattern": "^sim-[a-z0-9-]{3,48}$",
+      "title": "Simulation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "simulation_id",
+    "service",
+    "region",
+    "current_replicas",
+    "proposed_replicas",
+    "estimated_monthly_cost_delta_usd",
+    "projected_cpu_utilization_pct",
+    "reliability_risk",
+    "requires_wax_seal_approval",
+    "dry_run_command_preview",
+    "simulated_at_utc"
+  ],
+  "title": "RightsizingSimulationOutput",
+  "type": "object"
+}

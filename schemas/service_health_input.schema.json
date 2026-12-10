@@ -1,0 +1,50 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/service_health_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for fetching synthetic golden signals for a service and region.",
+  "properties": {
+    "region": {
+      "description": "Synthetic Grand Cloudspire Observatory region identifier.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "service": {
+      "description": "Synthetic Grand Cloudspire Observatory service name.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "window": {
+      "default": "1h",
+      "description": "Lookback telemetry aggregation window.",
+      "enum": [
+        "15m",
+        "1h",
+        "6h",
+        "24h",
+        "7d",
+        "30d"
+      ],
+      "title": "Window",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "region"
+  ],
+  "title": "ServiceHealthInput",
+  "type": "object"
+}

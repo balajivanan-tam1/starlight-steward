@@ -1,0 +1,140 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/intent_record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured classification and routing record captured for every operator turn.",
+  "properties": {
+    "autonomy_tier": {
+      "description": "Highest autonomy tier implied by the request.",
+      "enum": [
+        "tier_0_read_only",
+        "tier_1_advisory",
+        "tier_2_human_gated",
+        "tier_3_prohibited"
+      ],
+      "title": "Autonomy Tier",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Intent classification confidence.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "intent_id": {
+      "description": "Unique classified intent identifier.",
+      "pattern": "^int-[a-z0-9-]{4,48}$",
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "primary_domain": {
+      "description": "Classified domain routing bucket.",
+      "enum": [
+        "reliability",
+        "finops",
+        "multi_domain",
+        "remediation",
+        "governance",
+        "out_of_scope"
+      ],
+      "title": "Primary Domain",
+      "type": "string"
+    },
+    "prompt_injection_detected": {
+      "default": false,
+      "description": "True if adversarial instruction-override patterns were detected.",
+      "title": "Prompt Injection Detected",
+      "type": "boolean"
+    },
+    "recorded_at_utc": {
+      "description": "UTC timestamp of intent classification.",
+      "format": "date-time",
+      "title": "Recorded At Utc",
+      "type": "string"
+    },
+    "requires_wax_seal": {
+      "description": "True when fulfilling the request will require Wax-Seal human confirmation.",
+      "title": "Requires Wax Seal",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selected_specialists": {
+      "description": "Ordered list of specialists selected by the Tool Selection Decision Matrix.",
+      "items": {
+        "enum": [
+          "telemetry_scout",
+          "finops_alchemist",
+          "root_cause_architect",
+          "remediation_executor",
+          "observatory_scribe",
+          "archmage_critic"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Selected Specialists",
+      "type": "array"
+    },
+    "session_id": {
+      "description": "Correlated ADK session identifier.",
+      "pattern": "^[A-Za-z0-9_.:-]{3,64}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "summary": {
+      "description": "Concise non-sensitive summary of the operator's goal.",
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Summary",
+      "type": "string"
+    },
+    "target_regions": {
+      "description": "Authorized Observatory regions extracted from the prompt.",
+      "items": {
+        "enum": [
+          "sky-west1",
+          "sky-east4",
+          "aether-central1"
+        ],
+        "type": "string"
+      },
+      "title": "Target Regions",
+      "type": "array"
+    },
+    "target_services": {
+      "description": "Authorized Observatory services extracted from the prompt.",
+      "items": {
+        "enum": [
+          "starlight-checkout",
+          "moonbeam-ledger",
+          "nebula-auth",
+          "phoenix-cache",
+          "aurora-stream"
+        ],
+        "type": "string"
+      },
+      "title": "Target Services",
+      "type": "array"
+    }
+  },
+  "required": [
+    "intent_id",
+    "session_id",
+    "primary_domain",
+    "selected_specialists",
+    "autonomy_tier",
+    "requires_wax_seal",
+    "confidence",
+    "summary",
+    "recorded_at_utc"
+  ],
+  "title": "IntentRecord",
+  "type": "object"
+}

@@ -1,0 +1,63 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/emergency_traffic_failover_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``execute_emergency_traffic_failover``.",
+  "properties": {
+    "rationale": {
+      "description": "Evidence-backed justification (>=10 characters).",
+      "maxLength": 800,
+      "minLength": 10,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Observatory service to fail over.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "source_region": {
+      "description": "Degraded source Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Source Region",
+      "type": "string"
+    },
+    "target_region": {
+      "description": "Healthy destination Observatory region (must differ from source_region).",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Target Region",
+      "type": "string"
+    },
+    "traffic_shift_pct": {
+      "description": "Percentage of live regional traffic to shift (1 to 100).",
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Traffic Shift Pct",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "service_name",
+    "source_region",
+    "target_region",
+    "traffic_shift_pct",
+    "rationale"
+  ],
+  "title": "EmergencyTrafficFailoverInput",
+  "type": "object"
+}

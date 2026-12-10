@@ -1,0 +1,52 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/rightsizing_simulation_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for non-mutating FinOps rightsizing simulations.",
+  "properties": {
+    "preserve_slo_headroom_pct": {
+      "default": 25.0,
+      "description": "Minimum CPU headroom percentage to preserve during simulation.",
+      "maximum": 80.0,
+      "minimum": 0.0,
+      "title": "Preserve Slo Headroom Pct",
+      "type": "number"
+    },
+    "region": {
+      "description": "Target Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "service": {
+      "description": "Target Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "target_replicas": {
+      "description": "Proposed synthetic replica count to simulate.",
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Target Replicas",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "target_replicas"
+  ],
+  "title": "RightsizingSimulationInput",
+  "type": "object"
+}

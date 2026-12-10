@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "AutonomyTier": {
+      "description": "Constitutional autonomy tiers governing Starlight Steward actions.",
+      "enum": [
+        "tier_0_read_only",
+        "tier_1_advisory",
+        "tier_2_human_gated",
+        "tier_3_prohibited"
+      ],
+      "title": "AutonomyTier",
+      "type": "string"
+    },
+    "GovernanceVerdict": {
+      "description": "Deterministic policy decision emitted by the Constitution Policy Engine.",
+      "enum": [
+        "allow",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "GovernanceVerdict",
+      "type": "string"
+    },
+    "PolicyRuleMatch": {
+      "additionalProperties": false,
+      "description": "Individual constitutional rule evaluation trace entry.",
+      "properties": {
+        "explanation": {
+          "description": "Deterministic explanation of the rule decision.",
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "rule_id": {
+          "description": "Constitutional rule code.",
+          "maxLength": 32,
+          "minLength": 3,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Rule title.",
+          "maxLength": 160,
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        },
+        "triggered": {
+          "description": "Whether this rule fired on the proposal.",
+          "title": "Triggered",
+          "type": "boolean"
+        },
+        "verdict": {
+          "$ref": "#/$defs/GovernanceVerdict",
+          "description": "Rule-level governance verdict."
+        }
+      },
+      "required": [
+        "rule_id",
+        "title",
+        "triggered",
+        "verdict",
+        "explanation"
+      ],
+      "title": "PolicyRuleMatch",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/policy_evaluation_result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deterministic verdict emitted by the Constitution Policy Engine.",
+  "properties": {
+    "autonomy_tier": {
+      "$ref": "#/$defs/AutonomyTier",
+      "description": "Assigned autonomy tier for the action."
+    },
+    "constitution_version": {
+      "description": "Version of the Starlight Steward Constitution enforced.",
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Constitution Version",
+      "type": "string"
+    },
+    "denial_reasons": {
+      "description": "Explicit refusal reasons when verdict is 'deny'.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Denial Reasons",
+      "type": "array"
+    },
+    "evaluated_at_utc": {
+      "description": "UTC timestamp of policy evaluation.",
+      "format": "date-time",
+      "title": "Evaluated At Utc",
+      "type": "string"
+    },
+    "matched_rules": {
+      "description": "Ordered trace of constitutional rules evaluated.",
+      "items": {
+        "$ref": "#/$defs/PolicyRuleMatch"
+      },
+      "minItems": 1,
+      "title": "Matched Rules",
+      "type": "array"
+    },
+    "proposal_id": {
+      "description": "Evaluated proposal ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "description": "True whenever explicit human operator approval is mandatory before execution.",
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/GovernanceVerdict",
+      "description": "Final aggregate governance verdict."
+    }
+  },
+  "required": [
+    "proposal_id",
+    "constitution_version",
+    "autonomy_tier",
+    "verdict",
+    "requires_human_approval",
+    "matched_rules",
+    "evaluated_at_utc"
+  ],
+  "title": "PolicyEvaluationResult",
+  "type": "object"
+}

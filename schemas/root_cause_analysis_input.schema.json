@@ -1,0 +1,62 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/root_cause_analysis_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for synthesizing multi-signal root-cause hypotheses.",
+  "properties": {
+    "evidence_source_ids": {
+      "description": "Grounded citation IDs collected prior to root-cause synthesis.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Source Ids",
+      "type": "array"
+    },
+    "incident_summary": {
+      "description": "Observed symptoms across telemetry and FinOps signals.",
+      "maxLength": 1000,
+      "minLength": 10,
+      "title": "Incident Summary",
+      "type": "string"
+    },
+    "regions": {
+      "description": "Observatory regions involved in the investigation.",
+      "items": {
+        "enum": [
+          "sky-west1",
+          "sky-east4",
+          "aether-central1"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Regions",
+      "type": "array"
+    },
+    "services": {
+      "description": "Observatory services involved in the investigation.",
+      "items": {
+        "enum": [
+          "starlight-checkout",
+          "moonbeam-ledger",
+          "nebula-auth",
+          "phoenix-cache",
+          "aurora-stream"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Services",
+      "type": "array"
+    }
+  },
+  "required": [
+    "incident_summary",
+    "services",
+    "regions",
+    "evidence_source_ids"
+  ],
+  "title": "RootCauseAnalysisInput",
+  "type": "object"
+}

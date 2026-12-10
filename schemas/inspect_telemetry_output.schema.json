@@ -1,0 +1,400 @@
+{
+  "$defs": {
+    "CacheDiagnosticsSnapshot": {
+      "additionalProperties": false,
+      "description": "Cache-specific synthetic golden signals for cache-tier services.",
+      "properties": {
+        "cache_hit_ratio_pct": {
+          "description": "Cache hit ratio percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Ratio Pct",
+          "type": "number"
+        },
+        "evictions_per_second": {
+          "description": "Shard eviction rate/sec.",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Evictions Per Second",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cache_hit_ratio_pct",
+        "evictions_per_second"
+      ],
+      "title": "CacheDiagnosticsSnapshot",
+      "type": "object"
+    },
+    "ServiceHealthOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for synthetic service golden-signal telemetry.",
+      "properties": {
+        "active_replicas": {
+          "description": "Active synthetic serving replicas.",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Active Replicas",
+          "type": "integer"
+        },
+        "availability_pct": {
+          "description": "Observed request success availability percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Availability Pct",
+          "type": "number"
+        },
+        "cpu_utilization_pct": {
+          "description": "Mean CPU saturation percentage across active replicas.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Cpu Utilization Pct",
+          "type": "number"
+        },
+        "error_rate_pct": {
+          "description": "5xx error rate percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Error Rate Pct",
+          "type": "number"
+        },
+        "memory_utilization_pct": {
+          "description": "Mean memory saturation percentage across active replicas.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Memory Utilization Pct",
+          "type": "number"
+        },
+        "p50_latency_ms": {
+          "description": "Median latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P50 Latency Ms",
+          "type": "number"
+        },
+        "p95_latency_ms": {
+          "description": "95th percentile latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P95 Latency Ms",
+          "type": "number"
+        },
+        "p99_latency_ms": {
+          "description": "99th percentile latency in ms.",
+          "maximum": 60000.0,
+          "minimum": 0.0,
+          "title": "P99 Latency Ms",
+          "type": "number"
+        },
+        "region": {
+          "description": "Evaluated Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "requests_per_second": {
+          "description": "Observed synthetic throughput in requests/sec.",
+          "maximum": 1000000.0,
+          "minimum": 0.0,
+          "title": "Requests Per Second",
+          "type": "number"
+        },
+        "sampled_at_utc": {
+          "description": "UTC timestamp of the snapshot.",
+          "format": "date-time",
+          "title": "Sampled At Utc",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Evaluated Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Grounded synthetic telemetry citation identifier.",
+          "pattern": "^metric:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "Normalized operational health state.",
+          "enum": [
+            "nominal",
+            "degraded",
+            "critical",
+            "recovering"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "window": {
+          "description": "Aggregation window represented.",
+          "enum": [
+            "15m",
+            "1h",
+            "6h",
+            "24h",
+            "7d",
+            "30d"
+          ],
+          "title": "Window",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "window",
+        "status",
+        "availability_pct",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "p99_latency_ms",
+        "error_rate_pct",
+        "requests_per_second",
+        "active_replicas",
+        "cpu_utilization_pct",
+        "memory_utilization_pct",
+        "source_id",
+        "sampled_at_utc"
+      ],
+      "title": "ServiceHealthOutput",
+      "type": "object"
+    },
+    "SloBurnOutput": {
+      "additionalProperties": false,
+      "description": "Output schema for multi-window SLO burn-rate analysis.",
+      "properties": {
+        "alert_state": {
+          "description": "SLO burn alert classification.",
+          "enum": [
+            "healthy",
+            "fast_burn_warning",
+            "critical_exhaustion"
+          ],
+          "title": "Alert State",
+          "type": "string"
+        },
+        "burn_rate_1h": {
+          "description": "1-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 1H",
+          "type": "number"
+        },
+        "burn_rate_24h": {
+          "description": "24-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 24H",
+          "type": "number"
+        },
+        "burn_rate_6h": {
+          "description": "6-hour burn-rate multiplier.",
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Burn Rate 6H",
+          "type": "number"
+        },
+        "error_budget_remaining_pct": {
+          "description": "Remaining 30-day rolling error budget percentage.",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Error Budget Remaining Pct",
+          "type": "number"
+        },
+        "evaluated_at_utc": {
+          "description": "UTC timestamp of SLO burn calculation.",
+          "format": "date-time",
+          "title": "Evaluated At Utc",
+          "type": "string"
+        },
+        "projected_exhaustion_hours": {
+          "anyOf": [
+            {
+              "maximum": 8760.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Projected hours until budget exhaustion at current burn rate, if burning.",
+          "title": "Projected Exhaustion Hours"
+        },
+        "region": {
+          "description": "Evaluated Observatory region.",
+          "enum": [
+            "sky-west1",
+            "sky-east4",
+            "aether-central1"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "description": "Schema contract semantic version.",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "service": {
+          "description": "Evaluated Observatory service.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "slo_target_pct": {
+          "description": "Configured 30-day rolling availability SLO target.",
+          "maximum": 100.0,
+          "minimum": 95.0,
+          "title": "Slo Target Pct",
+          "type": "number"
+        },
+        "source_id": {
+          "description": "Grounded SLO ledger citation identifier.",
+          "pattern": "^slo:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "slo_target_pct",
+        "error_budget_remaining_pct",
+        "burn_rate_1h",
+        "burn_rate_6h",
+        "burn_rate_24h",
+        "alert_state",
+        "source_id",
+        "evaluated_at_utc"
+      ],
+      "title": "SloBurnOutput",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/inspect_telemetry_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict output contract for ``inspect_constellation_service_telemetry``.",
+  "properties": {
+    "cache_diagnostics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CacheDiagnosticsSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Cache hit ratio and eviction rate when inspecting phoenix-cache."
+    },
+    "citations": {
+      "description": "Grounded telemetry/SLO source IDs.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "region": {
+      "description": "Evaluated Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Evaluated Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "slo_budget": {
+      "$ref": "#/$defs/SloBurnOutput",
+      "description": "Rolling 30-day SLO burn and error budget."
+    },
+    "status": {
+      "const": "ok",
+      "default": "ok",
+      "description": "Execution status.",
+      "title": "Status",
+      "type": "string"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/ServiceHealthOutput",
+      "description": "Golden-signal telemetry snapshot."
+    },
+    "traffic_weight_pct": {
+      "description": "Live regional traffic routing weight %.",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Traffic Weight Pct",
+      "type": "integer"
+    },
+    "window_minutes": {
+      "description": "Lookback window in minutes.",
+      "maximum": 43200,
+      "minimum": 5,
+      "title": "Window Minutes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "service_name",
+    "region",
+    "window_minutes",
+    "traffic_weight_pct",
+    "telemetry",
+    "slo_budget",
+    "citations"
+  ],
+  "title": "InspectTelemetryOutput",
+  "type": "object"
+}

@@ -1,0 +1,123 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/slo_burn_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for multi-window SLO burn-rate analysis.",
+  "properties": {
+    "alert_state": {
+      "description": "SLO burn alert classification.",
+      "enum": [
+        "healthy",
+        "fast_burn_warning",
+        "critical_exhaustion"
+      ],
+      "title": "Alert State",
+      "type": "string"
+    },
+    "burn_rate_1h": {
+      "description": "1-hour burn-rate multiplier.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Burn Rate 1H",
+      "type": "number"
+    },
+    "burn_rate_24h": {
+      "description": "24-hour burn-rate multiplier.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Burn Rate 24H",
+      "type": "number"
+    },
+    "burn_rate_6h": {
+      "description": "6-hour burn-rate multiplier.",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Burn Rate 6H",
+      "type": "number"
+    },
+    "error_budget_remaining_pct": {
+      "description": "Remaining 30-day rolling error budget percentage.",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Error Budget Remaining Pct",
+      "type": "number"
+    },
+    "evaluated_at_utc": {
+      "description": "UTC timestamp of SLO burn calculation.",
+      "format": "date-time",
+      "title": "Evaluated At Utc",
+      "type": "string"
+    },
+    "projected_exhaustion_hours": {
+      "anyOf": [
+        {
+          "maximum": 8760.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Projected hours until budget exhaustion at current burn rate, if burning.",
+      "title": "Projected Exhaustion Hours"
+    },
+    "region": {
+      "description": "Evaluated Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service": {
+      "description": "Evaluated Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "slo_target_pct": {
+      "description": "Configured 30-day rolling availability SLO target.",
+      "maximum": 100.0,
+      "minimum": 95.0,
+      "title": "Slo Target Pct",
+      "type": "number"
+    },
+    "source_id": {
+      "description": "Grounded SLO ledger citation identifier.",
+      "pattern": "^slo:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9_-]+$",
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "region",
+    "slo_target_pct",
+    "error_budget_remaining_pct",
+    "burn_rate_1h",
+    "burn_rate_6h",
+    "burn_rate_24h",
+    "alert_state",
+    "source_id",
+    "evaluated_at_utc"
+  ],
+  "title": "SloBurnOutput",
+  "type": "object"
+}

@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "RunbookMatch": {
+      "additionalProperties": false,
+      "description": "Single grounded Observatory runbook match.",
+      "properties": {
+        "relevance_score": {
+          "description": "Normalized match relevance.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Relevance Score",
+          "type": "number"
+        },
+        "runbook_id": {
+          "description": "Synthetic Observatory runbook ID.",
+          "pattern": "^rb-[a-z0-9-]{3,48}$",
+          "title": "Runbook Id",
+          "type": "string"
+        },
+        "safe_mitigation_steps": {
+          "description": "Ordered synthetic mitigation steps documented in the runbook.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Safe Mitigation Steps",
+          "type": "array"
+        },
+        "service": {
+          "description": "Primary service covered by the runbook.",
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Runbook applicability summary.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "description": "Runbook headline.",
+          "maxLength": 160,
+          "minLength": 4,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "runbook_id",
+        "service",
+        "title",
+        "relevance_score",
+        "summary",
+        "safe_mitigation_steps"
+      ],
+      "title": "RunbookMatch",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/runbook_search_output.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output schema for synthetic runbook retrieval.",
+  "properties": {
+    "grounding_backend": {
+      "description": "Backend that served the runbook lookup.",
+      "enum": [
+        "local_synthetic_index",
+        "vertex_ai_search"
+      ],
+      "title": "Grounding Backend",
+      "type": "string"
+    },
+    "matches": {
+      "description": "Ranked synthetic runbook matches above relevance threshold.",
+      "items": {
+        "$ref": "#/$defs/RunbookMatch"
+      },
+      "title": "Matches",
+      "type": "array"
+    },
+    "query": {
+      "description": "Executed search query.",
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Query",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Schema contract semantic version.",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "grounding_backend"
+  ],
+  "title": "RunbookSearchOutput",
+  "type": "object"
+}

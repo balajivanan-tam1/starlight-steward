@@ -1,0 +1,44 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/simulate_rightsizing_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``simulate_capacity_rightsizing_savings``.",
+  "properties": {
+    "commitment_term_months": {
+      "default": 12,
+      "description": "Reserved capacity commitment horizon in months (1, 12, or 36).",
+      "enum": [
+        1,
+        12,
+        36
+      ],
+      "title": "Commitment Term Months",
+      "type": "integer"
+    },
+    "service_name": {
+      "description": "Observatory service to simulate.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "target_utilization_pct": {
+      "default": 65.0,
+      "description": "Target steady-state CPU/crystal utilization percentage (25.0 to 85.0).",
+      "maximum": 85.0,
+      "minimum": 25.0,
+      "title": "Target Utilization Pct",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service_name"
+  ],
+  "title": "SimulateRightsizingInput",
+  "type": "object"
+}

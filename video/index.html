@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>✦ Starlight Steward — 2-Minute Narrated Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background-color: #0B1026;
+      background-image:
+        radial-gradient(circle at 86% 14%, rgba(76, 201, 240, 0.16), transparent 36%),
+        radial-gradient(circle at 14% 86%, rgba(245, 196, 81, 0.11), transparent 36%),
+        linear-gradient(rgba(76, 201, 240, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 201, 240, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: #E8EEF8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 48px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+    }
+    header {
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      color: #F5C451;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #4CC9F0;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a.btn {
+      text-decoration: none;
+      color: #E8EEF8;
+      background: rgba(16, 24, 54, 0.9);
+      border: 1px solid rgba(76, 201, 240, 0.4);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    a.btn-gold {
+      color: #F5C451;
+      border-color: rgba(245, 196, 81, 0.55);
+      background: rgba(245, 196, 81, 0.1);
+    }
+    .player-card {
+      background: rgba(16, 24, 54, 0.88);
+      border: 1px solid rgba(76, 201, 240, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #070B1C;
+      display: block;
+    }
+    .chapters {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .chap {
+      background: rgba(16, 24, 54, 0.78);
+      border: 1px solid rgba(76, 201, 240, 0.24);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .chap:hover {
+      border-color: #F5C451;
+    }
+    .chap strong {
+      color: #F5C451;
+      font-size: 0.86rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .chap span {
+      color: #C7D4EC;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>✦ Starlight Steward — Walkthrough Video</h1>
+        <div class="subtitle">The Grand Cloudspire Observatory • 100% Synthetic Production AgentOps on Google ADK</div>
+      </div>
+      <div class="links">
+        <a class="btn btn-gold" href="starlight_steward_walkthrough.mp4" download>Download MP4</a>
+        <a class="btn" href="slides.html" target="_blank">Interactive Slides</a>
+        <a class="btn" href="slides.pdf" target="_blank">Slides PDF</a>
+        <a class="btn" href="script.md" target="_blank">Script</a>
+      </div>
+    </header>
+
+    <div class="player-card">
+      <video id="walkthrough" controls preload="metadata">
+        <source src="starlight_steward_walkthrough.mp4?v=kokoro-gb" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <div class="chapters">
+      <div class="chap" onclick="seekTo(0)">
+        <strong>1. Observatory Concept & Live Star Chart (0:00)</strong>
+        <span>Problem framing, 5 synthetic Cloudspire services & live Constellation Health Banner</span>
+      </div>
+      <div class="chap" onclick="seekTo(26.5)">
+        <strong>2. Multi-Agent ADK Topology & 3-Tier Routing (0:26)</strong>
+        <span>Parallel diagnostics fan-out, Sequential pipeline & 429/503 fallback chain</span>
+      </div>
+      <div class="chap" onclick="seekTo(54.8)">
+        <strong>3. Schemas, Guided Recovery & Wax-Seal HITL (0:55)</strong>
+        <span>Safety Ward, void-9 recovery & interactive SEAL emergency failover</span>
+      </div>
+      <div class="chap" onclick="seekTo(81.9)">
+        <strong>4. Archmage Critic, Compaction & Async Memory (1:22)</strong>
+        <span>LoopAgent self-eval, DatabaseSessionService & &lt;5ms SQLite Memory Crystals</span>
+      </div>
+      <div class="chap" onclick="seekTo(109.0)">
+        <strong>5. PII Scrub, Intent vs. Outcome & OTel Waterfall (1:49)</strong>
+        <span>Cloud DLP + local PII scrubber, paired intent_id JSON & W3C trace spans</span>
+      </div>
+      <div class="chap" onclick="seekTo(131.8)">
+        <strong>6. ADK EvalSet, Terraform WIF & agents-cli (2:12)</strong>
+        <span>8 golden evals, zero-secret Terraform, A2A Agent Card & make verify-all</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    function seekTo(seconds) {
+      const v = document.getElementById('walkthrough');
+      v.currentTime = seconds;
+      v.play();
+    }
+  </script>
+</body>
+</html>

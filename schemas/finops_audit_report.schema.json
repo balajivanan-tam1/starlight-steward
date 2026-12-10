@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "CostAnomalyFinding": {
+      "additionalProperties": false,
+      "description": "Detected synthetic FinOps spend anomaly against historical baseline.",
+      "properties": {
+        "anomaly_id": {
+          "description": "Synthetic anomaly ID.",
+          "maxLength": 64,
+          "minLength": 3,
+          "title": "Anomaly Id",
+          "type": "string"
+        },
+        "baseline_daily_usd": {
+          "description": "Expected baseline daily spend in USD.",
+          "minimum": 0.0,
+          "title": "Baseline Daily Usd",
+          "type": "number"
+        },
+        "delta_pct": {
+          "description": "Percentage variance versus baseline daily spend.",
+          "title": "Delta Pct",
+          "type": "number"
+        },
+        "detected_at_utc": {
+          "description": "UTC timestamp when the anomaly was flagged.",
+          "format": "date-time",
+          "title": "Detected At Utc",
+          "type": "string"
+        },
+        "likely_driver": {
+          "description": "Identified synthetic resource or traffic driver behind the spend spike.",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Likely Driver",
+          "type": "string"
+        },
+        "observed_daily_usd": {
+          "description": "Observed daily spend in USD.",
+          "minimum": 0.0,
+          "title": "Observed Daily Usd",
+          "type": "number"
+        },
+        "region": {
+          "$ref": "#/$defs/ObservatoryRegion",
+          "description": "Affected Observatory region."
+        },
+        "service": {
+          "$ref": "#/$defs/ObservatoryService",
+          "description": "Affected Observatory service."
+        },
+        "severity": {
+          "$ref": "#/$defs/SeverityLevel",
+          "description": "Anomaly impact severity."
+        }
+      },
+      "required": [
+        "anomaly_id",
+        "service",
+        "region",
+        "severity",
+        "baseline_daily_usd",
+        "observed_daily_usd",
+        "delta_pct",
+        "likely_driver",
+        "detected_at_utc"
+      ],
+      "title": "CostAnomalyFinding",
+      "type": "object"
+    },
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    },
+    "RegionalCostBreakdown": {
+      "additionalProperties": false,
+      "description": "Synthetic cost breakdown for a single Cloudspire service and region.",
+      "properties": {
+        "budget_cap_usd": {
+          "description": "Allocated synthetic budget cap in USD.",
+          "exclusiveMinimum": 0.0,
+          "title": "Budget Cap Usd",
+          "type": "number"
+        },
+        "compute_usd": {
+          "description": "Synthetic compute spend in USD.",
+          "minimum": 0.0,
+          "title": "Compute Usd",
+          "type": "number"
+        },
+        "network_egress_usd": {
+          "description": "Synthetic network egress spend in USD.",
+          "minimum": 0.0,
+          "title": "Network Egress Usd",
+          "type": "number"
+        },
+        "observability_usd": {
+          "description": "Synthetic telemetry & tracing storage spend in USD.",
+          "minimum": 0.0,
+          "title": "Observability Usd",
+          "type": "number"
+        },
+        "period_label": {
+          "description": "Billing period label (e.g., '2026-12-MTD').",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/$defs/ObservatoryRegion",
+          "description": "Target Observatory region."
+        },
+        "service": {
+          "$ref": "#/$defs/ObservatoryService",
+          "description": "Target Observatory service."
+        },
+        "storage_usd": {
+          "description": "Synthetic storage spend in USD.",
+          "minimum": 0.0,
+          "title": "Storage Usd",
+          "type": "number"
+        },
+        "total_usd": {
+          "description": "Sum of all cost categories in USD.",
+          "minimum": 0.0,
+          "title": "Total Usd",
+          "type": "number"
+        },
+        "utilization_pct": {
+          "description": "Percentage of budget cap consumed ((total_usd / budget_cap_usd) * 100).",
+          "minimum": 0.0,
+          "title": "Utilization Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "period_label",
+        "compute_usd",
+        "storage_usd",
+        "network_egress_usd",
+        "observability_usd",
+        "total_usd",
+        "budget_cap_usd",
+        "utilization_pct"
+      ],
+      "title": "RegionalCostBreakdown",
+      "type": "object"
+    },
+    "RightsizingRecommendation": {
+      "additionalProperties": false,
+      "description": "Actionable, risk-scored FinOps optimization recommendation.",
+      "properties": {
+        "action_summary": {
+          "description": "Concrete rightsizing or tiering adjustment.",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Action Summary",
+          "type": "string"
+        },
+        "dry_run_command_preview": {
+          "description": "Synthetic dry-run command preview for operator inspection.",
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Dry Run Command Preview",
+          "type": "string"
+        },
+        "estimated_monthly_savings_usd": {
+          "description": "Estimated monthly synthetic cost reduction in USD.",
+          "minimum": 0.0,
+          "title": "Estimated Monthly Savings Usd",
+          "type": "number"
+        },
+        "recommendation_id": {
+          "description": "Unique rightsizing recommendation identifier.",
+          "maxLength": 64,
+          "minLength": 3,
+          "title": "Recommendation Id",
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/$defs/ObservatoryRegion",
+          "description": "Target Observatory region."
+        },
+        "reliability_risk": {
+          "description": "Assessed impact on service latency or error budget.",
+          "enum": [
+            "none",
+            "low",
+            "moderate",
+            "high"
+          ],
+          "title": "Reliability Risk",
+          "type": "string"
+        },
+        "requires_human_approval": {
+          "description": "Whether applying this change requires explicit human approval.",
+          "title": "Requires Human Approval",
+          "type": "boolean"
+        },
+        "service": {
+          "$ref": "#/$defs/ObservatoryService",
+          "description": "Target Observatory service."
+        }
+      },
+      "required": [
+        "recommendation_id",
+        "service",
+        "region",
+        "action_summary",
+        "estimated_monthly_savings_usd",
+        "reliability_risk",
+        "requires_human_approval",
+        "dry_run_command_preview"
+      ],
+      "title": "RightsizingRecommendation",
+      "type": "object"
+    },
+    "SeverityLevel": {
+      "description": "Normalized severity scale for reliability incidents and FinOps anomalies.",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "SeverityLevel",
+      "type": "string"
+    },
+    "TelemetryWindow": {
+      "additionalProperties": false,
+      "description": "Bounded UTC time window for synthetic observability or billing queries.",
+      "properties": {
+        "end_utc": {
+          "description": "Exclusive UTC end timestamp.",
+          "format": "date-time",
+          "title": "End Utc",
+          "type": "string"
+        },
+        "start_utc": {
+          "description": "Inclusive UTC start timestamp.",
+          "format": "date-time",
+          "title": "Start Utc",
+          "type": "string"
+        },
+        "window_label": {
+          "description": "Human-readable label such as 'last_24h' or '2026-12-cycle'.",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Window Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_utc",
+        "end_utc",
+        "window_label"
+      ],
+      "title": "TelemetryWindow",
+      "type": "object"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/finops_audit_report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured output contract produced by the FinOps Treasury specialist.",
+  "properties": {
+    "anomalies": {
+      "description": "Active synthetic spend anomalies.",
+      "items": {
+        "$ref": "#/$defs/CostAnomalyFinding"
+      },
+      "title": "Anomalies",
+      "type": "array"
+    },
+    "cost_breakdowns": {
+      "description": "Per-service, per-region cost breakdowns.",
+      "items": {
+        "$ref": "#/$defs/RegionalCostBreakdown"
+      },
+      "title": "Cost Breakdowns",
+      "type": "array"
+    },
+    "executive_summary": {
+      "description": "Concise FinOps summary with cost and reliability trade-offs.",
+      "maxLength": 1200,
+      "minLength": 10,
+      "title": "Executive Summary",
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "description": "UTC timestamp when the audit completed.",
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "observatory_window": {
+      "$ref": "#/$defs/TelemetryWindow",
+      "description": "Audited synthetic billing window."
+    },
+    "recommendations": {
+      "description": "Prioritized FinOps optimization proposals.",
+      "items": {
+        "$ref": "#/$defs/RightsizingRecommendation"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "report_id": {
+      "description": "Unique FinOps report ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "total_budget_usd": {
+      "description": "Aggregate budget across audited scope.",
+      "exclusiveMinimum": 0.0,
+      "title": "Total Budget Usd",
+      "type": "number"
+    },
+    "total_spend_usd": {
+      "description": "Aggregate spend across audited scope.",
+      "minimum": 0.0,
+      "title": "Total Spend Usd",
+      "type": "number"
+    }
+  },
+  "required": [
+    "report_id",
+    "generated_at_utc",
+    "observatory_window",
+    "total_spend_usd",
+    "total_budget_usd",
+    "executive_summary"
+  ],
+  "title": "FinOpsAuditReport",
+  "type": "object"
+}

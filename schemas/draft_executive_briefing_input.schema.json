@@ -1,0 +1,74 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/draft_executive_briefing_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``draft_executive_observatory_briefing``.",
+  "properties": {
+    "audience": {
+      "default": "executive",
+      "description": "Target readership ('executive', 'sre_oncall', or 'finops_board').",
+      "enum": [
+        "executive",
+        "sre_oncall",
+        "finops_board"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "estimated_savings_usd": {
+      "default": 0.0,
+      "description": "Verified monthly FinOps savings opportunity in USD (0.0 to 500000.0).",
+      "maximum": 500000.0,
+      "minimum": 0.0,
+      "title": "Estimated Savings Usd",
+      "type": "number"
+    },
+    "impacted_services": {
+      "description": "Non-empty list of impacted Grand Cloudspire Observatory services.",
+      "items": {
+        "enum": [
+          "starlight-checkout",
+          "moonbeam-ledger",
+          "nebula-auth",
+          "phoenix-cache",
+          "aurora-stream"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Impacted Services",
+      "type": "array"
+    },
+    "incident_title": {
+      "description": "Concise headline summarizing the incident or FinOps audit (5 to 180 chars).",
+      "maxLength": 180,
+      "minLength": 5,
+      "title": "Incident Title",
+      "type": "string"
+    },
+    "recommended_actions": {
+      "description": "Ordered list of concrete operator next steps (at least 1 item).",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Recommended Actions",
+      "type": "array"
+    },
+    "root_cause_summary": {
+      "description": "Grounded root-cause and FinOps synthesis (>=10 characters).",
+      "maxLength": 1500,
+      "minLength": 10,
+      "title": "Root Cause Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident_title",
+    "impacted_services",
+    "root_cause_summary",
+    "recommended_actions"
+  ],
+  "title": "DraftExecutiveBriefingInput",
+  "type": "object"
+}

@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/steward_request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Normalized request envelope entering the Starlight Steward coordinator.",
+  "properties": {
+    "dry_run_preferred": {
+      "default": true,
+      "description": "Defaults to safe read-only / simulation posture.",
+      "title": "Dry Run Preferred",
+      "type": "boolean"
+    },
+    "focus_regions": {
+      "description": "Optional explicit subset of Observatory regions.",
+      "items": {
+        "$ref": "#/$defs/ObservatoryRegion"
+      },
+      "title": "Focus Regions",
+      "type": "array"
+    },
+    "focus_services": {
+      "description": "Optional explicit subset of Observatory services.",
+      "items": {
+        "$ref": "#/$defs/ObservatoryService"
+      },
+      "title": "Focus Services",
+      "type": "array"
+    },
+    "request_id": {
+      "description": "Unique request identifier.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "description": "ADK session identifier.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "submitted_at_utc": {
+      "description": "UTC timestamp when the request arrived.",
+      "format": "date-time",
+      "title": "Submitted At Utc",
+      "type": "string"
+    },
+    "user_prompt": {
+      "description": "Raw operator inquiry for The Grand Cloudspire Observatory.",
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "User Prompt",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "session_id",
+    "user_prompt",
+    "submitted_at_utc"
+  ],
+  "title": "StewardRequest",
+  "type": "object"
+}

@@ -1,0 +1,44 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/inspect_telemetry_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict input contract for ``inspect_constellation_service_telemetry``.",
+  "properties": {
+    "region": {
+      "default": "sky-west1",
+      "description": "Observatory region identifier (one of the 3 Cloudspire regions).",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "service_name": {
+      "description": "Observatory service name (one of the 5 Cloudspire services).",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service Name",
+      "type": "string"
+    },
+    "window_minutes": {
+      "default": 60,
+      "description": "Telemetry lookback window in minutes (5 to 43200).",
+      "maximum": 43200,
+      "minimum": 5,
+      "title": "Window Minutes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "service_name"
+  ],
+  "title": "InspectTelemetryInput",
+  "type": "object"
+}

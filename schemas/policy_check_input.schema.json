@@ -1,0 +1,91 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/policy_check_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for evaluating a proposed action against The Observatory Constitution.",
+  "properties": {
+    "action": {
+      "description": "Proposed observatory action.",
+      "enum": [
+        "scale_replicas",
+        "flush_cache_shard",
+        "shift_regional_traffic",
+        "apply_rightsizing_plan",
+        "toggle_circuit_breaker",
+        "drop_ledger_database",
+        "disable_auth_verification",
+        "export_raw_secrets",
+        "delete_region_cluster",
+        "mutate_external_entity"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "dry_run": {
+      "default": true,
+      "description": "True for non-mutating preview; False for live synthetic execution.",
+      "title": "Dry Run",
+      "type": "boolean"
+    },
+    "estimated_monthly_cost_delta_usd": {
+      "default": 0.0,
+      "description": "Estimated monthly USD delta.",
+      "maximum": 500000.0,
+      "minimum": -500000.0,
+      "title": "Estimated Monthly Cost Delta Usd",
+      "type": "number"
+    },
+    "proposal_id": {
+      "description": "Unique remediation proposal identifier.",
+      "pattern": "^prop-[a-z0-9-]{3,48}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "region": {
+      "description": "Target Observatory region.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "Region",
+      "type": "string"
+    },
+    "replica_delta": {
+      "default": 0,
+      "description": "Signed synthetic replica delta requested.",
+      "maximum": 10,
+      "minimum": -10,
+      "title": "Replica Delta",
+      "type": "integer"
+    },
+    "rollback_plan": {
+      "description": "Concrete rollback plan (required >= 15 chars for Tier 2 actions).",
+      "maxLength": 800,
+      "minLength": 0,
+      "title": "Rollback Plan",
+      "type": "string"
+    },
+    "service": {
+      "description": "Target Observatory service.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "Service",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "action",
+    "service",
+    "region",
+    "rollback_plan"
+  ],
+  "title": "PolicyCheckInput",
+  "type": "object"
+}

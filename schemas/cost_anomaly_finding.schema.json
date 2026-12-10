@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    },
+    "SeverityLevel": {
+      "description": "Normalized severity scale for reliability incidents and FinOps anomalies.",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "SeverityLevel",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/cost_anomaly_finding.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Detected synthetic FinOps spend anomaly against historical baseline.",
+  "properties": {
+    "anomaly_id": {
+      "description": "Synthetic anomaly ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Anomaly Id",
+      "type": "string"
+    },
+    "baseline_daily_usd": {
+      "description": "Expected baseline daily spend in USD.",
+      "minimum": 0.0,
+      "title": "Baseline Daily Usd",
+      "type": "number"
+    },
+    "delta_pct": {
+      "description": "Percentage variance versus baseline daily spend.",
+      "title": "Delta Pct",
+      "type": "number"
+    },
+    "detected_at_utc": {
+      "description": "UTC timestamp when the anomaly was flagged.",
+      "format": "date-time",
+      "title": "Detected At Utc",
+      "type": "string"
+    },
+    "likely_driver": {
+      "description": "Identified synthetic resource or traffic driver behind the spend spike.",
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Likely Driver",
+      "type": "string"
+    },
+    "observed_daily_usd": {
+      "description": "Observed daily spend in USD.",
+      "minimum": 0.0,
+      "title": "Observed Daily Usd",
+      "type": "number"
+    },
+    "region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Affected Observatory region."
+    },
+    "service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Affected Observatory service."
+    },
+    "severity": {
+      "$ref": "#/$defs/SeverityLevel",
+      "description": "Anomaly impact severity."
+    }
+  },
+  "required": [
+    "anomaly_id",
+    "service",
+    "region",
+    "severity",
+    "baseline_daily_usd",
+    "observed_daily_usd",
+    "delta_pct",
+    "likely_driver",
+    "detected_at_utc"
+  ],
+  "title": "CostAnomalyFinding",
+  "type": "object"
+}

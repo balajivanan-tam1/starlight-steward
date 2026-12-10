@@ -1,0 +1,48 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/runbook_search_input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Input schema for searching synthetic Observatory runbooks.",
+  "properties": {
+    "max_results": {
+      "default": 3,
+      "description": "Maximum number of runbook excerpts to return.",
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Max Results",
+      "type": "integer"
+    },
+    "query": {
+      "description": "Symptom, error signature, or FinOps topic to match against runbooks.",
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Query",
+      "type": "string"
+    },
+    "service": {
+      "anyOf": [
+        {
+          "enum": [
+            "starlight-checkout",
+            "moonbeam-ledger",
+            "nebula-auth",
+            "phoenix-cache",
+            "aurora-stream"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional service filter.",
+      "title": "Service"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "RunbookSearchInput",
+  "type": "object"
+}

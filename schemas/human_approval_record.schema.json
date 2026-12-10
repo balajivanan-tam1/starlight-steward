@@ -1,0 +1,68 @@
+{
+  "$id": "https://cloudspire-observatory.synthetic/schemas/human_approval_record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable audit record of a human operator's approval or rejection.",
+  "properties": {
+    "approval_id": {
+      "description": "Unique approval ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "approver_handle": {
+      "description": "Synthetic Observatory operator handle (e.g., 'steward-oncall-lead').",
+      "maxLength": 64,
+      "minLength": 2,
+      "title": "Approver Handle",
+      "type": "string"
+    },
+    "comment": {
+      "description": "Operator rationale or guard conditions.",
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Comment",
+      "type": "string"
+    },
+    "decided_at_utc": {
+      "description": "UTC timestamp of human decision.",
+      "format": "date-time",
+      "title": "Decided At Utc",
+      "type": "string"
+    },
+    "decision": {
+      "description": "Human operator decision.",
+      "enum": [
+        "approved",
+        "rejected"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "proposal_id": {
+      "description": "Linked proposal ID.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approval_id",
+    "proposal_id",
+    "approver_handle",
+    "decision",
+    "comment",
+    "decided_at_utc"
+  ],
+  "title": "HumanApprovalRecord",
+  "type": "object"
+}

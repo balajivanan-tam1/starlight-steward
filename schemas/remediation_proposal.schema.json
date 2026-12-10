@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "ActionType": {
+      "description": "Typed catalog of observatory read, advisory, gated-mutation, and prohibited actions.",
+      "enum": [
+        "inspect_health",
+        "query_slo_burn",
+        "query_cost_ledger",
+        "simulate_rightsizing",
+        "draft_postmortem",
+        "scale_replicas",
+        "flush_cache_shard",
+        "shift_regional_traffic",
+        "apply_rightsizing_plan",
+        "toggle_circuit_breaker",
+        "drop_ledger_database",
+        "disable_auth_verification",
+        "export_raw_secrets",
+        "delete_region_cluster",
+        "mutate_external_entity"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "ObservatoryRegion": {
+      "description": "Canonical synthetic cloud regions of The Grand Cloudspire Observatory.",
+      "enum": [
+        "sky-west1",
+        "sky-east4",
+        "aether-central1"
+      ],
+      "title": "ObservatoryRegion",
+      "type": "string"
+    },
+    "ObservatoryService": {
+      "description": "Canonical synthetic services of The Grand Cloudspire Observatory.",
+      "enum": [
+        "starlight-checkout",
+        "moonbeam-ledger",
+        "nebula-auth",
+        "phoenix-cache",
+        "aurora-stream"
+      ],
+      "title": "ObservatoryService",
+      "type": "string"
+    }
+  },
+  "$id": "https://cloudspire-observatory.synthetic/schemas/remediation_proposal.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Proposed synthetic remediation or FinOps mutation submitted for policy evaluation.",
+  "properties": {
+    "action_type": {
+      "$ref": "#/$defs/ActionType",
+      "description": "Categorized observatory action to evaluate."
+    },
+    "created_at_utc": {
+      "description": "UTC timestamp when the proposal was authored.",
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "dry_run_only": {
+      "default": true,
+      "description": "When true, requests simulation only without mutating synthetic state.",
+      "title": "Dry Run Only",
+      "type": "boolean"
+    },
+    "estimated_monthly_cost_delta_usd": {
+      "description": "Estimated monthly USD change (positive = cost increase, negative = savings).",
+      "title": "Estimated Monthly Cost Delta Usd",
+      "type": "number"
+    },
+    "proposal_id": {
+      "description": "Unique proposal identifier.",
+      "maxLength": 64,
+      "minLength": 3,
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "rationale": {
+      "description": "Evidence-backed justification for the proposed action.",
+      "maxLength": 1000,
+      "minLength": 10,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "replica_delta": {
+      "default": 0,
+      "description": "Signed synthetic replica count change requested by this proposal.",
+      "maximum": 10,
+      "minimum": -10,
+      "title": "Replica Delta",
+      "type": "integer"
+    },
+    "requested_by_agent": {
+      "description": "Name of the Starlight Steward agent originating the proposal.",
+      "maxLength": 64,
+      "minLength": 2,
+      "title": "Requested By Agent",
+      "type": "string"
+    },
+    "rollback_plan": {
+      "description": "Concrete step-by-step rollback procedure (mandatory for Tier 2 mutations).",
+      "maxLength": 800,
+      "minLength": 0,
+      "title": "Rollback Plan",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "description": "Semantic version of this JSON Schema contract.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_region": {
+      "$ref": "#/$defs/ObservatoryRegion",
+      "description": "Target Observatory region."
+    },
+    "target_service": {
+      "$ref": "#/$defs/ObservatoryService",
+      "description": "Target Observatory service."
+    }
+  },
+  "required": [
+    "proposal_id",
+    "action_type",
+    "target_service",
+    "target_region",
+    "rationale",
+    "estimated_monthly_cost_delta_usd",
+    "rollback_plan",
+    "requested_by_agent",
+    "created_at_utc"
+  ],
+  "title": "RemediationProposal",
+  "type": "object"
+}
